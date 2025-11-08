@@ -44,21 +44,27 @@ export default function ScreenReaderToggle() {
         <TooltipTrigger asChild>
           <Button
             variant="outline"
-            size="icon"
+            size="lg"
             onClick={toggle}
-            className={`rounded-xl ${isEnabled ? 'bg-primary text-primary-foreground' : ''}`}
+            className={`rounded-xl px-8 py-6 text-base ${isEnabled ? 'bg-primary text-primary-foreground' : ''}`}
             data-testid="button-screen-reader-toggle"
             aria-label={isEnabled ? 'Disable screen reader' : 'Enable screen reader'}
           >
             {isEnabled ? (
-              <Volume2 className={`w-5 h-5 ${isSpeaking ? 'animate-pulse' : ''}`} />
+              <>
+                <Volume2 className={`w-6 h-6 mr-2 ${isSpeaking ? 'animate-pulse' : ''}`} />
+                Screen Reader: ON
+              </>
             ) : (
-              <VolumeX className="w-5 h-5" />
+              <>
+                <VolumeX className="w-6 h-6 mr-2" />
+                Screen Reader: OFF
+              </>
             )}
           </Button>
         </TooltipTrigger>
         <TooltipContent>
-          <p>{isEnabled ? 'Screen Reader: ON' : 'Screen Reader: OFF'}</p>
+          <p>{isEnabled ? 'Click to disable screen reader' : 'Click to enable screen reader'}</p>
           <p className="text-xs text-muted-foreground">
             Hover over text to hear it
           </p>

@@ -16,14 +16,19 @@ interface ScreenReaderProps {
 }
 
 export function ScreenReader({ children }: ScreenReaderProps) {
-  const [isEnabled, setIsEnabled] = useState(false);
+  const [isEnabled, setIsEnabled] = useState(true);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const isSupported = 'speechSynthesis' in window;
 
   useEffect(() => {
     // Load saved preference
     const saved = localStorage.getItem('screen-reader-enabled');
-    if (saved === 'true' && isSupported) {
+    if (saved === 'false') {
+      setIsEnabled(false);
+    } else if (saved === null && isSupported) {
+      // Default to enabled on first visit
+      setIsEnabled(true);
+    } else if (saved === 'true' && isSupported) {
       setIsEnabled(true);
     }
   }, [isSupported]);
