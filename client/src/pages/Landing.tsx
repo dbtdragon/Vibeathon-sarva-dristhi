@@ -200,8 +200,8 @@ export default function Landing() {
 
           {/* Chrome Extension Section */}
           <div className="pt-32 max-w-4xl mx-auto">
-            <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200 p-12 shadow-lg">
-              <div className="text-center mb-12">
+            <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200 p-8 shadow-lg">
+              <div className="text-center mb-8">
                 <div className="inline-flex items-center justify-center space-x-3">
                   <Chrome className="w-12 h-12 text-blue-600" />
                   <h2 className="text-5xl font-bold text-slate-900" data-testid="text-chrome-header">
@@ -214,7 +214,7 @@ export default function Landing() {
                 </p>
               </div>
 
-              <div className="space-y-10">
+              <div className="space-y-6">
                 <div className="flex items-start space-x-5" data-testid="chrome-feature-universal">
                   <Globe className="w-8 h-8 text-blue-600 shrink-0 mt-1" />
                   <div>
