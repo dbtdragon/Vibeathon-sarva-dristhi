@@ -56,24 +56,24 @@ Preferred communication style: Simple, everyday language.
 - Schema definitions using Drizzle's pgTable with automatic TypeScript types
 
 **Database Schema Design**
-- Users table: id (varchar primary key for OIDC sub), email, firstName, lastName, profileImageUrl, createdAt, updatedAt
-- Sessions table: sid (varchar primary key), sess (jsonb for session data), expire (timestamp for auto-cleanup)
+- Users table: id (serial primary key), email (unique), password (bcrypt hashed), firstName, lastName, profileImageUrl, createdAt, updatedAt
+- Sessions table: Managed by connect-pg-simple (sid, sess, expire) for PostgreSQL-backed session storage
 - Products table: id, brand, name, category, processor, ram, storage, price (stored in USD, displayed in INR), image
 - Seller Applications table: comprehensive 40+ field schema covering business identity, contact info, operations, compliance, and banking details across 5 application steps
 
 **Authentication System**
-- Replit Auth integration using OpenID Connect (OIDC) protocol
-- Passport.js with openid-client strategy for authentication
-- PostgreSQL-backed sessions using connect-pg-simple
-- HttpOnly secure cookies for session management
-- Automatic token refresh on expiration
-- Support for multiple login methods: Google, GitHub, email/password
+- Simple email/password authentication without verification
+- bcrypt password hashing (10 salt rounds) for secure storage
+- PostgreSQL-backed sessions using express-session with connect-pg-simple
+- HttpOnly secure cookies for session management (30-day expiration)
+- Session middleware configured with SESSION_SECRET environment variable
+- Authentication middleware (isAuthenticated) for protected routes
 
 **Authentication Routes**
-- `/api/login` - Initiates OIDC login flow
-- `/api/callback` - Processes OIDC callback and creates session
-- `/api/logout` - Destroys session and redirects to home
-- `/api/auth/user` - Returns current authenticated user (protected route)
+- POST `/api/auth/register` - Register new user with email/password
+- POST `/api/auth/login` - Login with email/password credentials
+- POST `/api/auth/logout` - Destroy session and logout
+- GET `/api/auth/user` - Get current authenticated user (protected route)
 
 ### External Dependencies
 
@@ -110,9 +110,9 @@ Preferred communication style: Simple, everyday language.
 ### API Structure
 
 **Authentication Endpoints** (implemented)
-- POST `/api/login` - Initiates OIDC authentication
-- GET `/api/callback` - Handles OIDC callback and session creation
-- POST `/api/logout` - Destroys user session
+- POST `/api/auth/register` - Register new user (email, password, optional firstName/lastName)
+- POST `/api/auth/login` - Login with email and password
+- POST `/api/auth/logout` - Destroys user session
 - GET `/api/auth/user` - Returns authenticated user info
 
 **Planned Endpoints** (using mock data)
@@ -160,11 +160,45 @@ Preferred communication style: Simple, everyday language.
 
 ## Recent Changes (November 8, 2025)
 
-### User Authentication & Profile System
-- Integrated Replit Auth for secure authentication with Google, GitHub, and email/password login
-- Migrated from in-memory storage to PostgreSQL database with complete schema migration
-- Created Profile page (`/profile`) displaying user information: name, email, account ID, join date, profile image
-- Updated Header component to conditionally show login/signup buttons or authenticated user profile
-- Implemented protected routes with automatic redirect to login for unauthenticated users
-- Added session management with PostgreSQL-backed session store
-- All authentication endpoints tested and verified with end-to-end playwright tests
+### Simple Email/Password Authentication Migration
+- **Replaced Replit Auth (OIDC) with simple email/password authentication**
+  - Removed all OIDC-related code and dependencies (openid-client, passport)
+  - Created new authentication endpoints in `server/simpleAuth.ts`
+  - Added password field to users schema with bcrypt hashing
+  
+- **Authentication System**
+  - POST `/api/auth/register` - User registration with email/password
+  - POST `/api/auth/login` - Login with credentials
+  - POST `/api/auth/logout` - Session destruction
+  - GET `/api/auth/user` - Current user retrieval
+  - Password security: bcrypt hashing with 10 salt rounds
+  - Session management: express-session with PostgreSQL store (connect-pg-simple)
+  - 30-day session expiration with HTTP-only secure cookies
+  
+- **Frontend Components**
+  - Created `AuthModal` component with login/register forms
+  - Modal toggles between login and register modes
+  - Email and password fields (required)
+  - First name and last name fields (optional for registration)
+  - Real-time validation with toast notifications
+  - Proper loading states and error handling
+  
+- **UI Integration**
+  - Updated Header to show login/register buttons when logged out
+  - Profile button with avatar appears when logged in
+  - Updated Profile page to use simple logout endpoint
+  - Smooth redirects to home page after logout
+  - Protected routes redirect to home when not authenticated
+  
+- **Database & Schema**
+  - Users table: Changed id from varchar (OIDC sub) to serial
+  - Added password field with bcrypt hashing
+  - Session table automatically created by connect-pg-simple
+  - Updated storage interface with getUserByEmail method
+  - All schema changes applied via Drizzle ORM
+  
+- **Testing**
+  - Full end-to-end authentication flow tested with Playwright
+  - Registration, login, logout, and session persistence verified
+  - Error handling for duplicate emails and invalid credentials confirmed
+  - All tests passing successfully
