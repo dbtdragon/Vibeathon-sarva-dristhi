@@ -1,7 +1,11 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLocation } from "wouter";
 import { useToast } from "@/hooks/use-toast";
+import Header from "@/components/Header";
+import AuthModal from "@/components/AuthModal";
+import CartSheet from "@/components/CartSheet";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +15,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Building2, Phone, Package, FileCheck, TrendingUp, Send, CheckCircle2 } from "lucide-react";
 import { sellerApplicationFormSchema, type SellerApplicationForm } from "@shared/schema";
+import { useCart } from "@/contexts/CartContext";
 
 const INDIAN_STATES = [
   "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
@@ -23,8 +28,13 @@ const INDIAN_STATES = [
 
 export default function SellerApplication() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
+  const { items, updateQuantity, removeItem } = useCart();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submittedEmail, setSubmittedEmail] = useState("");
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"login" | "register">("login");
+  const [cartSheetOpen, setCartSheetOpen] = useState(false);
 
   const form = useForm<SellerApplicationForm>({
     resolver: zodResolver(sellerApplicationFormSchema),
@@ -83,7 +93,24 @@ export default function SellerApplication() {
 
   if (isSubmitted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-20">
+      <>
+        <Header
+          onLoginClick={() => {
+            setAuthMode("login");
+            setAuthModalOpen(true);
+          }}
+          onRegisterClick={() => {
+            setAuthMode("register");
+            setAuthModalOpen(true);
+          }}
+          onProfileClick={() => setLocation("/profile")}
+          onSellerClick={() => setLocation("/seller-application")}
+          onCartClick={() => setCartSheetOpen(true)}
+          onSearch={() => {}}
+          cartItemCount={items.length}
+          searchSuggestions={[]}
+        />
+        <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-20 pt-32">
         <div className="max-w-2xl mx-auto px-6">
           <Card className="text-center border-4 border-primary rounded-2xl shadow-lg">
             <CardHeader className="space-y-6 py-12">
@@ -127,12 +154,45 @@ export default function SellerApplication() {
             </CardContent>
           </Card>
         </div>
-      </div>
+        </div>
+
+        <AuthModal
+          isOpen={authModalOpen}
+          onClose={() => setAuthModalOpen(false)}
+          initialMode={authMode}
+        />
+
+        <CartSheet
+          isOpen={cartSheetOpen}
+          onClose={() => setCartSheetOpen(false)}
+          items={items}
+          onUpdateQuantity={updateQuantity}
+          onRemoveItem={removeItem}
+          onCheckout={() => setLocation("/checkout")}
+        />
+      </>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-12">
+    <>
+      <Header
+        onLoginClick={() => {
+          setAuthMode("login");
+          setAuthModalOpen(true);
+        }}
+        onRegisterClick={() => {
+          setAuthMode("register");
+          setAuthModalOpen(true);
+        }}
+        onProfileClick={() => setLocation("/profile")}
+        onSellerClick={() => setLocation("/seller-application")}
+        onCartClick={() => setCartSheetOpen(true)}
+        onSearch={() => {}}
+        cartItemCount={items.length}
+        searchSuggestions={[]}
+      />
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 py-12 pt-32">
       <div className="max-w-5xl mx-auto px-6 space-y-12">
         <div className="text-center space-y-6 py-8">
           <h1 className="text-6xl font-bold text-foreground" data-testid="text-page-title">
@@ -958,5 +1018,21 @@ export default function SellerApplication() {
         </Form>
       </div>
     </div>
+
+    <AuthModal
+      isOpen={authModalOpen}
+      onClose={() => setAuthModalOpen(false)}
+      initialMode={authMode}
+    />
+
+    <CartSheet
+      isOpen={cartSheetOpen}
+      onClose={() => setCartSheetOpen(false)}
+      items={items}
+      onUpdateQuantity={updateQuantity}
+      onRemoveItem={removeItem}
+      onCheckout={() => setLocation("/checkout")}
+    />
+    </>
   );
 }
