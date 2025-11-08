@@ -151,66 +151,50 @@ export default function Landing() {
             </h2>
             <div className="w-24 h-1.5 bg-gradient-to-r from-purple-500 to-pink-600 mx-auto rounded-full mb-16"></div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10 max-w-4xl mx-auto">
               {/* Hover to Read */}
-              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-hover">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-4 shadow-md shrink-0">
-                    <MousePointer className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Hover to Read</h3>
-                    <p className="text-slate-600 leading-relaxed">
-                      Enable the screen reader in the header, then hover over any text, button, or link to hear it spoken aloud instantly.
-                    </p>
-                  </div>
+              <div className="flex items-start space-x-5" data-testid="usage-hover">
+                <MousePointer className="w-8 h-8 text-blue-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Hover to Read</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Enable the screen reader in the header, then hover over any text, button, or link to hear it spoken aloud.
+                  </p>
                 </div>
-              </Card>
+              </div>
 
               {/* Type to Hear */}
-              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-type">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-xl p-4 shadow-md shrink-0">
-                    <Keyboard className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Type to Hear</h3>
-                    <p className="text-slate-600 leading-relaxed">
-                      Every keystroke is announced out loud. Press any key on your keyboard and hear the character or special key name spoken.
-                    </p>
-                  </div>
+              <div className="flex items-start space-x-5" data-testid="usage-type">
+                <Keyboard className="w-8 h-8 text-orange-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Type to Hear</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Every keystroke is announced out loud. Hear each character or special key name as you type.
+                  </p>
                 </div>
-              </Card>
+              </div>
 
               {/* Long-Press Text */}
-              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-longpress-text">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-gradient-to-br from-emerald-500 to-green-600 rounded-xl p-4 shadow-md shrink-0">
-                    <Hand className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Long-Press Text</h3>
-                    <p className="text-slate-600 leading-relaxed">
-                      Click and hold any text for 1 second to get AI-powered explanations and context about what you're reading.
-                    </p>
-                  </div>
+              <div className="flex items-start space-x-5" data-testid="usage-longpress-text">
+                <Hand className="w-8 h-8 text-emerald-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Long-Press Text</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Click and hold any text for 1 second to get AI-powered explanations and context.
+                  </p>
                 </div>
-              </Card>
+              </div>
 
               {/* Long-Press Images */}
-              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-longpress-image">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl p-4 shadow-md shrink-0">
-                    <Clock className="w-8 h-8 text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Long-Press Images</h3>
-                    <p className="text-slate-600 leading-relaxed">
-                      Click and hold any image for 1 second to receive detailed AI-generated visual descriptions powered by Google Gemini Vision.
-                    </p>
-                  </div>
+              <div className="flex items-start space-x-5" data-testid="usage-longpress-image">
+                <Clock className="w-8 h-8 text-indigo-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Long-Press Images</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Click and hold any image for 1 second to receive AI-generated visual descriptions.
+                  </p>
                 </div>
-              </Card>
+              </div>
             </div>
           </div>
 
