@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import FilterBar from "@/components/FilterBar";
 import ProductGrid from "@/components/ProductGrid";
-import AuthModal from "@/components/AuthModal";
 import SellerModal from "@/components/SellerModal";
 import CartSheet from "@/components/CartSheet";
 import ScreenReaderAnnouncement from "@/components/ScreenReaderAnnouncement";
@@ -566,27 +565,11 @@ export default function Home() {
   const [, setLocation] = useLocation();
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [sellerModalOpen, setSellerModalOpen] = useState(false);
   const [cartSheetOpen, setCartSheetOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const { items: cartItems, addItem, updateQuantity, removeItem, totalItems } = useCart();
   const { toast } = useToast();
-
-  const openAuthModal = (mode: 'login' | 'register') => {
-    setAuthMode(mode);
-    setAuthModalOpen(true);
-  };
-
-  const handleAuth = (data: any) => {
-    console.log('Auth data:', data);
-    toast({
-      title: authMode === 'login' ? 'Welcome Back!' : 'Account Created!',
-      description: `${data.name || data.email} - You're all set.`,
-    });
-    setAuthModalOpen(false);
-  };
 
   const handleSellerSubmit = (data: any) => {
     console.log('Seller application data:', data);
@@ -739,13 +722,6 @@ export default function Home() {
           <p className="text-sm text-muted-foreground">All prices shown in Indian Rupees (₹)</p>
         </div>
       </footer>
-
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        mode={authMode}
-        onSubmit={handleAuth}
-      />
 
       <SellerModal
         isOpen={sellerModalOpen}
