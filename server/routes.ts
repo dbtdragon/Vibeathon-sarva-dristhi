@@ -5,6 +5,7 @@ import connectPgSimple from "connect-pg-simple";
 import { storage } from "./storage";
 import { createSimpleAuthRouter } from "./simpleAuth";
 import { explainText } from "./aiExplain";
+import { explainImage } from "./aiImageExplain";
 
 const PgSession = connectPgSimple(session);
 
@@ -33,7 +34,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Simple auth routes
   app.use('/api/auth', createSimpleAuthRouter(storage));
 
-  // AI explanation endpoint
+  // AI text explanation endpoint
   app.post('/api/explain', async (req, res) => {
     try {
       const { text, context } = req.body;
@@ -47,6 +48,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Error in /api/explain:', error);
       res.status(500).json({ error: 'Failed to generate explanation' });
+    }
+  });
+
+  // AI image explanation endpoint
+  app.post('/api/explain-image', async (req, res) => {
+    try {
+      const { image } = req.body;
+      
+      if (!image || typeof image !== 'string') {
+        return res.status(400).json({ error: 'Base64 image is required' });
+      }
+
+      const explanation = await explainImage(image);
+      res.json({ explanation });
+    } catch (error) {
+      console.error('Error in /api/explain-image:', error);
+      res.status(500).json({ error: 'Failed to generate image description' });
     }
   });
 

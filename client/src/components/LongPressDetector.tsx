@@ -67,6 +67,9 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
     const handleMouseDown = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
       
+      // Check if it's an image
+      const isImage = target.tagName === 'IMG';
+      
       // Check if it's a text element we want to track
       const isTextElement = 
         target.tagName === 'BUTTON' ||
@@ -83,7 +86,7 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
         target.tagName === 'LABEL' ||
         target.tagName === 'LI';
 
-      if (!isTextElement || !target.textContent?.trim()) {
+      if (!isImage && (!isTextElement || !target.textContent?.trim())) {
         return;
       }
 
@@ -101,10 +104,6 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
       pressTimerRef.current = window.setTimeout(async () => {
         // Long press detected - play beep
         playBeep();
-        
-        // Get text content and context for AI explanation
-        const textContent = target.textContent?.trim() || '';
-        const context = getElementContext(target);
         
         // Call optional callback
         if (onLongPress && pressedElementRef.current) {
@@ -129,34 +128,90 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
           if (!hadDuration) target.classList.remove('duration-200');
         }, 300);
 
-        // Get AI explanation and speak it
-        try {
-          const response = await fetch('/api/explain', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ text: textContent, context }),
-          });
-          
-          if (response.ok) {
-            const data = await response.json();
-            // Speak the AI explanation using screen reader (force = true to work even if screen reader is disabled)
-            speak(data.explanation, true);
-          } else {
-            const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
-            console.error('AI explanation failed:', errorData);
+        // Handle images differently
+        if (isImage) {
+          try {
+            const img = target as HTMLImageElement;
+            
+            // Convert image to base64
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = img.naturalWidth || img.width;
+            canvas.height = img.naturalHeight || img.height;
+            
+            if (ctx) {
+              try {
+                ctx.drawImage(img, 0, 0);
+                const base64Image = canvas.toDataURL('image/jpeg', 0.8);
+                
+                const response = await fetch('/api/explain-image', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ image: base64Image }),
+                });
+                
+                if (response.ok) {
+                  const data = await response.json();
+                  speak(data.explanation, true);
+                } else {
+                  const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+                  console.error('AI image explanation failed:', errorData);
+                  toast({
+                    title: "AI Explanation Failed",
+                    description: "Could not generate image description. Please try again.",
+                    variant: "destructive",
+                  });
+                }
+              } catch (canvasError) {
+                // Handle CORS-tainted canvas error
+                console.error('Canvas conversion failed (possibly CORS issue):', canvasError);
+                toast({
+                  title: "Image Analysis Unavailable",
+                  description: "Cannot analyze images from external sources due to security restrictions.",
+                  variant: "destructive",
+                });
+              }
+            }
+          } catch (error) {
+            console.error('Failed to get AI image explanation:', error);
             toast({
-              title: "AI Explanation Failed",
-              description: "Could not generate explanation. Please try again.",
+              title: "Connection Error",
+              description: "Could not reach the AI service.",
               variant: "destructive",
             });
           }
-        } catch (error) {
-          console.error('Failed to get AI explanation:', error);
-          toast({
-            title: "Connection Error",
-            description: "Could not reach the AI service.",
-            variant: "destructive",
-          });
+        } else {
+          // Handle text elements
+          const textContent = target.textContent?.trim() || '';
+          const context = getElementContext(target);
+          
+          try {
+            const response = await fetch('/api/explain', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ text: textContent, context }),
+            });
+            
+            if (response.ok) {
+              const data = await response.json();
+              speak(data.explanation, true);
+            } else {
+              const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+              console.error('AI explanation failed:', errorData);
+              toast({
+                title: "AI Explanation Failed",
+                description: "Could not generate explanation. Please try again.",
+                variant: "destructive",
+              });
+            }
+          } catch (error) {
+            console.error('Failed to get AI explanation:', error);
+            toast({
+              title: "Connection Error",
+              description: "Could not reach the AI service.",
+              variant: "destructive",
+            });
+          }
         }
 
         // Clear after processing
