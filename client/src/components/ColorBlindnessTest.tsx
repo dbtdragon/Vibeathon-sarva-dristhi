@@ -258,25 +258,6 @@ export default function ColorBlindnessTest({ onComplete, onSkip }: ColorBlindnes
             <p className="text-muted-foreground">{question.description}</p>
           </div>
 
-          {/* Visual Pattern (decorative) */}
-          <div className="flex justify-center py-4">
-            <div className="grid grid-cols-8 gap-1">
-              {Array.from({ length: 64 }).map((_, i) => {
-                const colors = currentQuestion % 2 === 0 
-                  ? ['bg-red-400', 'bg-green-400', 'bg-yellow-400']
-                  : ['bg-blue-400', 'bg-purple-400', 'bg-cyan-400'];
-                const colorClass = colors[i % colors.length];
-                return (
-                  <div 
-                    key={i} 
-                    className={`w-3 h-3 rounded-full ${colorClass}`}
-                    aria-hidden="true"
-                  />
-                );
-              })}
-            </div>
-          </div>
-
           {/* Answer Options */}
           <div className="space-y-3">
             {question.options.map((option, index) => (
