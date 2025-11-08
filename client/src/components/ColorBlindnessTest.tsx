@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { CheckCircle2, Circle } from 'lucide-react';
+import colorBlindTestImage from '@assets/colorblind-test-image1_1762642177751.jpg';
 
 interface Question {
   id: number;
@@ -18,11 +19,11 @@ const colorBlindnessQuestions: Question[] = [
   {
     id: 1,
     question: "What number do you see in this circle?",
-    description: "Look at the colored dots pattern",
+    description: "Look carefully at the colored dots pattern below",
     options: [
-      { text: "12", colorBlindnessTypes: [] },
-      { text: "I don't see any number", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
-      { text: "8", colorBlindnessTypes: ["tritanopia"] },
+      { text: "7", colorBlindnessTypes: [] },
+      { text: "12", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
+      { text: "3", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
     ],
     correctForNormal: 0,
   },
@@ -257,6 +258,18 @@ export default function ColorBlindnessTest({ onComplete, onSkip }: ColorBlindnes
             <h3 className="text-2xl font-bold">{question.question}</h3>
             <p className="text-muted-foreground">{question.description}</p>
           </div>
+
+          {/* Show actual Ishihara test image for question 1 */}
+          {currentQuestion === 0 && (
+            <div className="flex justify-center py-6">
+              <img 
+                src={colorBlindTestImage} 
+                alt="Ishihara color blindness test plate"
+                className="w-64 h-64 rounded-lg shadow-md"
+                data-testid="colorblind-test-image"
+              />
+            </div>
+          )}
 
           {/* Answer Options */}
           <div className="space-y-3">
