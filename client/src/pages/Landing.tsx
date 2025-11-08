@@ -2,6 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye } from "lucide-react";
+import heroImage from "@assets/generated_images/Accessible_AI_helping_people_thrive_dc88a9e0.png";
 
 export default function Landing() {
   const [, setLocation] = useLocation();
@@ -22,6 +23,16 @@ export default function Landing() {
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed" data-testid="text-hero-description">
               Experience the future of accessible e-commerce. Built for everyone, including those with visual impairments and color blindness.
             </p>
+          </div>
+
+          {/* Hero Image */}
+          <div className="max-w-4xl mx-auto">
+            <img 
+              src={heroImage} 
+              alt="Diverse people with disabilities happily using AI-powered assistive technology, showing warm human-AI collaboration" 
+              className="rounded-3xl shadow-2xl w-full"
+              data-testid="img-hero"
+            />
           </div>
 
           {/* Demo Button */}
