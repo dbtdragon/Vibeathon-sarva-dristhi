@@ -133,16 +133,24 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
           try {
             const img = target as HTMLImageElement;
             
-            // Convert image to base64
+            // Resize and compress image to reduce payload size
             const canvas = document.createElement('canvas');
             const ctx = canvas.getContext('2d');
-            canvas.width = img.naturalWidth || img.width;
-            canvas.height = img.naturalHeight || img.height;
+            
+            // Calculate scaled dimensions (max 600px width to reduce size)
+            const maxWidth = 600;
+            const originalWidth = img.naturalWidth || img.width;
+            const originalHeight = img.naturalHeight || img.height;
+            const scale = Math.min(1, maxWidth / originalWidth);
+            
+            canvas.width = originalWidth * scale;
+            canvas.height = originalHeight * scale;
             
             if (ctx) {
               try {
-                ctx.drawImage(img, 0, 0);
-                const base64Image = canvas.toDataURL('image/jpeg', 0.8);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                // Use lower quality (0.5) to significantly reduce size
+                const base64Image = canvas.toDataURL('image/jpeg', 0.5);
                 
                 const response = await fetch('/api/explain-image', {
                   method: 'POST',
