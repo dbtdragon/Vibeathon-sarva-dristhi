@@ -8,7 +8,7 @@ export default function Landing() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50/30">
       {/* Hero Section */}
       <div className="relative min-h-screen flex items-center justify-center px-6 py-24">
         <div className="max-w-7xl w-full text-center space-y-16">
