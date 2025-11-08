@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
+import { ScreenReader } from "@/components/ScreenReader";
 import Home from "@/pages/Home";
 import Checkout from "@/pages/Checkout";
 import Profile from "@/pages/Profile";
@@ -27,8 +28,10 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <CartProvider>
-          <Toaster />
-          <Router />
+          <ScreenReader>
+            <Toaster />
+            <Router />
+          </ScreenReader>
         </CartProvider>
       </TooltipProvider>
     </QueryClientProvider>
