@@ -86,21 +86,6 @@ export default function Landing() {
               </div>
             </Card>
 
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-keyboard">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-orange-100 rounded-full p-6">
-                  <Mic className="w-12 h-12 text-orange-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Keyboard Reader</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  Every keystroke announced. Perfect for learning and accessibility.
-                </p>
-              </div>
-            </Card>
-          </div>
-
-          {/* Additional Features */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8">
             <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-ai-text">
               <div className="flex flex-col items-center space-y-4">
                 <div className="bg-green-100 rounded-full p-6">
@@ -109,6 +94,21 @@ export default function Landing() {
                 <h3 className="text-2xl font-bold text-gray-900">AI Text Explanations</h3>
                 <p className="text-gray-600 text-center leading-relaxed">
                   Long-press any text for AI-powered context and detailed explanations.
+                </p>
+              </div>
+            </Card>
+          </div>
+
+          {/* Additional Features */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8">
+            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-keyboard">
+              <div className="flex flex-col items-center space-y-4">
+                <div className="bg-orange-100 rounded-full p-6">
+                  <Mic className="w-12 h-12 text-orange-600" />
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900">Keyboard Reader</h3>
+                <p className="text-gray-600 text-center leading-relaxed">
+                  Every keystroke announced. Perfect for learning and accessibility.
                 </p>
               </div>
             </Card>
