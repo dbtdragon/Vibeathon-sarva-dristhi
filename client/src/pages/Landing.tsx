@@ -202,14 +202,14 @@ export default function Landing() {
           <div className="pt-32 max-w-4xl mx-auto">
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl border border-slate-200 p-12 shadow-lg">
               <div className="text-center mb-12">
-                <div className="inline-flex items-center justify-center space-x-3 mb-6">
+                <div className="inline-flex items-center justify-center space-x-3">
                   <Chrome className="w-12 h-12 text-blue-600" />
                   <h2 className="text-5xl font-bold text-slate-900" data-testid="text-chrome-header">
                     Chrome Extension
                   </h2>
                 </div>
-                <div className="w-32 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 mx-auto rounded-full mb-8"></div>
-                <p className="text-xl text-slate-700 leading-relaxed max-w-3xl mx-auto mb-8">
+                <div className="w-32 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 mx-auto rounded-full my-4"></div>
+                <p className="text-xl text-slate-700 leading-relaxed max-w-3xl mx-auto">
                   Our vision is to bring Sarva Drishti to every corner of the web. A Chrome extension would inject all these accessibility features into any website you visit.
                 </p>
               </div>
