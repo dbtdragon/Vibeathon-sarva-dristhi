@@ -15,6 +15,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
 import { ArrowLeft, CreditCard, Smartphone, Building2, Truck, ShieldCheck } from "lucide-react";
 import { formatINR } from "@shared/currency";
+import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 
 const INDIAN_STATES = [
@@ -27,21 +28,9 @@ const INDIAN_STATES = [
   "Delhi", "Jammu and Kashmir", "Ladakh", "Lakshadweep", "Puducherry"
 ];
 
-interface CartItem {
-  id: string;
-  name: string;
-  brand: string;
-  price: string;
-  image: string;
-  quantity: number;
-}
-
-interface CheckoutProps {
-  items: CartItem[];
-}
-
-export default function Checkout({ items }: CheckoutProps) {
+export default function Checkout() {
   const [, setLocation] = useLocation();
+  const { items, clearCart } = useCart();
   const { toast } = useToast();
   const [paymentMethod, setPaymentMethod] = useState("cod");
   const [formData, setFormData] = useState({
@@ -79,7 +68,8 @@ export default function Checkout({ items }: CheckoutProps) {
       description: `Your order of ${formatINR(total.toString())} has been confirmed. Order ID: #TL${Date.now()}`,
     });
 
-    // Redirect to home after 2 seconds
+    // Clear cart and redirect to home after 2 seconds
+    clearCart();
     setTimeout(() => setLocation("/"), 2000);
   };
 

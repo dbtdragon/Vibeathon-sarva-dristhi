@@ -7,8 +7,8 @@ import ProductGrid from "@/components/ProductGrid";
 import AuthModal from "@/components/AuthModal";
 import SellerModal from "@/components/SellerModal";
 import CartSheet from "@/components/CartSheet";
-import type { CartItem } from "@/components/CartSheet";
 import ScreenReaderAnnouncement from "@/components/ScreenReaderAnnouncement";
+import { useCart } from "@/contexts/CartContext";
 import { useToast } from "@/hooks/use-toast";
 import { formatINR } from "@shared/currency";
 import gamingImage from '@assets/generated_images/Gaming_laptop_product_shot_e2299e0f.png';
@@ -570,16 +570,9 @@ export default function Home() {
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [sellerModalOpen, setSellerModalOpen] = useState(false);
   const [cartSheetOpen, setCartSheetOpen] = useState(false);
-  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('techLaptopCart');
-    return saved ? JSON.parse(saved) : [];
-  });
   const [announcement, setAnnouncement] = useState("");
+  const { items: cartItems, addItem, updateQuantity, removeItem, totalItems } = useCart();
   const { toast } = useToast();
-
-  useEffect(() => {
-    localStorage.setItem('techLaptopCart', JSON.stringify(cartItems));
-  }, [cartItems]);
 
   const openAuthModal = (mode: 'login' | 'register') => {
     setAuthMode(mode);
@@ -607,21 +600,13 @@ export default function Home() {
   const handleAddToCart = (id: string) => {
     const product = mockProducts.find(p => p.id === id);
     if (product) {
-      const existingItem = cartItems.find(item => item.id === id);
-      if (existingItem) {
-        setCartItems(cartItems.map(item => 
-          item.id === id ? { ...item, quantity: item.quantity + 1 } : item
-        ));
-      } else {
-        setCartItems([...cartItems, {
-          id: product.id,
-          name: product.name,
-          brand: product.brand,
-          price: product.price,
-          image: product.image,
-          quantity: 1,
-        }]);
-      }
+      addItem({
+        id: product.id,
+        name: product.name,
+        brand: product.brand,
+        price: product.price,
+        image: product.image,
+      });
       toast({
         title: 'Added to Cart',
         description: `${product.brand} ${product.name} - ${formatINR(product.price)}`,
@@ -629,15 +614,9 @@ export default function Home() {
     }
   };
 
-  const handleUpdateQuantity = (id: string, quantity: number) => {
-    setCartItems(cartItems.map(item => 
-      item.id === id ? { ...item, quantity } : item
-    ));
-  };
-
   const handleRemoveItem = (id: string) => {
     const item = cartItems.find(i => i.id === id);
-    setCartItems(cartItems.filter(i => i.id !== id));
+    removeItem(id);
     if (item) {
       toast({
         title: 'Removed from Cart',
@@ -692,7 +671,7 @@ export default function Home() {
         onSellerClick={() => setSellerModalOpen(true)}
         onCartClick={() => setCartSheetOpen(true)}
         onSearch={setSearchQuery}
-        cartItemCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
+        cartItemCount={totalItems}
         searchSuggestions={searchSuggestions}
       />
 
@@ -700,7 +679,7 @@ export default function Home() {
         isOpen={cartSheetOpen}
         onClose={() => setCartSheetOpen(false)}
         items={cartItems}
-        onUpdateQuantity={handleUpdateQuantity}
+        onUpdateQuantity={updateQuantity}
         onRemoveItem={handleRemoveItem}
         onCheckout={handleCheckout}
       />
