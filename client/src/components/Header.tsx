@@ -119,7 +119,6 @@ export default function Header({
                   </Button>
                 </>
               )}
-              <ThemeSelector />
               <Button
                 size="icon"
                 variant="outline"
@@ -142,9 +141,10 @@ export default function Header({
             </nav>
           </div>
           
-          {/* Screen Reader Toggle - Larger, on separate line */}
-          <div className="flex justify-center">
+          {/* Screen Reader Toggle and Theme Selector - on separate line */}
+          <div className="flex justify-center gap-3">
             <ScreenReaderToggle />
+            <ThemeSelector />
           </div>
         </div>
       </div>
