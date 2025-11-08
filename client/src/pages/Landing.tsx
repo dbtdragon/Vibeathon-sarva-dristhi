@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image } from "lucide-react";
+import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image, MousePointer, Hand, Keyboard, Clock } from "lucide-react";
 import heroImage from "@assets/hackathon2_1762634094830.jpg";
 
 export default function Landing() {
@@ -142,6 +142,76 @@ export default function Landing() {
                 </p>
               </div>
             </Card>
+          </div>
+
+          {/* Usage Guide Section */}
+          <div className="pt-32">
+            <h2 className="text-5xl font-bold text-slate-900 mb-6" data-testid="text-usage-header">
+              How to Use
+            </h2>
+            <div className="w-24 h-1.5 bg-gradient-to-r from-purple-500 to-pink-600 mx-auto rounded-full mb-16"></div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+              {/* Hover to Read */}
+              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-hover">
+                <div className="flex items-start space-x-4">
+                  <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl p-4 shadow-md shrink-0">
+                    <MousePointer className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Hover to Read</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Enable the screen reader in the header, then hover over any text, button, or link to hear it spoken aloud instantly.
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Type to Hear */}
+              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-type">
+                <div className="flex items-start space-x-4">
+                  <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-xl p-4 shadow-md shrink-0">
+                    <Keyboard className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Type to Hear</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Every keystroke is announced out loud. Press any key on your keyboard and hear the character or special key name spoken.
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Long-Press Text */}
+              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-longpress-text">
+                <div className="flex items-start space-x-4">
+                  <div className="bg-gradient-to-br from-emerald-500 to-green-600 rounded-xl p-4 shadow-md shrink-0">
+                    <Hand className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Long-Press Text</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Click and hold any text for 1 second to get AI-powered explanations and context about what you're reading.
+                    </p>
+                  </div>
+                </div>
+              </Card>
+
+              {/* Long-Press Images */}
+              <Card className="p-8 rounded-xl border border-slate-200 bg-white/80 backdrop-blur-sm" data-testid="card-usage-longpress-image">
+                <div className="flex items-start space-x-4">
+                  <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl p-4 shadow-md shrink-0">
+                    <Clock className="w-8 h-8 text-white" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="text-2xl font-bold text-slate-900 mb-3">Long-Press Images</h3>
+                    <p className="text-slate-600 leading-relaxed">
+                      Click and hold any image for 1 second to receive detailed AI-generated visual descriptions powered by Google Gemini Vision.
+                    </p>
+                  </div>
+                </div>
+              </Card>
+            </div>
           </div>
 
           {/* Hackathon Info */}
