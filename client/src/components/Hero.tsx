@@ -86,7 +86,7 @@ export default function Hero() {
         >
           <DialogHeader className="border-b pb-4">
             <DialogTitle className="text-3xl font-bold" data-testid="text-learn-more-title">
-              Why Choose TechLaptop Store?
+              Why Choose Vibeazon?
             </DialogTitle>
             <DialogDescription id="learn-more-description" className="text-base text-muted-foreground">
               India's most trusted destination for premium laptops

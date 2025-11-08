@@ -50,7 +50,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = "login" }: Au
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({
         title: "Account created!",
-        description: "Welcome to TechLaptop Store.",
+        description: "Welcome to Vibeazon.",
       });
       handleClose();
     },

@@ -95,7 +95,7 @@ export default function SellerApplication() {
               <div className="space-y-3">
                 <CardTitle className="text-4xl font-bold">Application Submitted!</CardTitle>
                 <CardDescription className="text-lg">
-                  Thank you for your interest in becoming a seller on TechLaptop Store.
+                  Thank you for your interest in becoming a seller on Vibeazon.
                 </CardDescription>
               </div>
             </CardHeader>
@@ -139,7 +139,7 @@ export default function SellerApplication() {
             Become a Seller
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Join TechLaptop Store and reach thousands of customers across India. 
+            Join Vibeazon and reach thousands of customers across India. 
             Fill out the application below to get started!
           </p>
         </div>

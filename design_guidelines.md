@@ -1,4 +1,4 @@
-# TechLaptop Store - Playful Minimal Design Guidelines
+# Vibeazon - Playful Minimal Design Guidelines
 
 ## Design Philosophy
 **Clean minimalism meets playful personality.** High-contrast flat design with bold accent colors, generous rounded corners, and friendly vector graphics. Shopping for laptops should feel fun, approachable, and easy—not cold or technical.

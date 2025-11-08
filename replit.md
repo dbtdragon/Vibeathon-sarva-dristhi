@@ -1,8 +1,8 @@
-# TechLaptop Store
+# Vibeazon
 
 ## Overview
 
-TechLaptop Store is a modern e-commerce platform for buying and selling laptops. The application features a product-first design inspired by Shopify, Best Buy, and Apple Store, with a clean interface for browsing laptops, managing shopping carts, and processing orders. The platform supports both buyer and seller workflows, including a comprehensive seller onboarding process with multi-step applications.
+Vibeazon is a modern e-commerce platform for buying and selling laptops. The application features a product-first design inspired by Shopify, Best Buy, and Apple Store, with a clean interface for browsing laptops, managing shopping carts, and processing orders. The platform supports both buyer and seller workflows, including a comprehensive seller onboarding process with multi-step applications.
 
 ## User Preferences
 
