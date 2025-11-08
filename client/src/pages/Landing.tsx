@@ -250,6 +250,10 @@ export default function Landing() {
                 </p>
               </div>
             </div>
+            
+            <p className="text-center text-xs text-slate-500 mt-6" data-testid="text-extension-coming-soon">
+              Full-fledged extension coming soon
+            </p>
           </div>
 
           {/* Hackathon Info */}
