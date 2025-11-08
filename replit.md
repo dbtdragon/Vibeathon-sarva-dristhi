@@ -1,8 +1,10 @@
-# Vibeazon
+# Sarva Drishti
 
 ## Overview
 
-Vibeazon is an AI-powered universal screen reader designed to make any website accessible to everyone, particularly those with visual impairments and color blindness. The project includes a full-featured e-commerce demo (laptop marketplace) to showcase the AI accessibility features in action. Built for Accessibility Hackathon 2025.
+Sarva Drishti is an AI-powered universal screen reader designed to make any website accessible to everyone, particularly those with visual impairments and color blindness. The project includes a full-featured e-commerce demo (laptop marketplace) to showcase the AI accessibility features in action. Built for Accessibility Hackathon 2025.
+
+**Name Meaning**: Sarva Drishti (सर्व दृष्टि) - Sanskrit for "Universal Vision" or "Vision for All"
 
 **Core Vision**: A universal AI screen reader that works on any website, featuring intelligent audio guidance, AI-powered explanations, and comprehensive keyboard support.
 
@@ -76,14 +78,17 @@ Preferred communication style: Simple, everyday language.
 - **Professional Landing Page**
   - Created dedicated landing page at "/" route for hackathon presentation
   - Hero image: Visually impaired person with AI service companion (like a service dog, but AI)
-  - Tagline: "Technology for Everyone" - emphasizes universal accessibility
+  - Title: "Sarva Drishti" (सर्व दृष्टि - Universal Vision)
+  - Tagline: "AI-Powered Screen Reader for the Visually Impaired"
+  - Description: Empowers visually impaired individuals to navigate the entire web with confidence
   - "Launch Demo" button navigates to e-commerce demo at "/shop"
   - Showcases all key AI screen reader features:
-    - Screen Reader with hover-to-read functionality
-    - AI-powered text and image explanations (Google Gemini)
-    - Keyboard key announcements
-    - High contrast WCAG 2.1 Level AA compliant design
+    - Smart Voice Guidance - hover-to-read functionality
+    - AI Image Descriptions - powered by Google Gemini Vision
+    - Keyboard Announcements - every keystroke spoken aloud
+    - High Contrast Design - WCAG 2.1 Level AA compliant
     - Works Everywhere - universal screen reader for any website
+    - Built for Accessibility - designed with the visually impaired community
   - Feature cards with icons highlighting each accessibility capability
   - Clean gradient background with centered hero section
   - Caption: "AI: Not against us, but here to help and care for us"
@@ -91,7 +96,7 @@ Preferred communication style: Simple, everyday language.
   
 - **Route Structure**
   - "/" - Landing page (hackathon presentation)
-  - "/shop" - Main Vibeazon shopping interface (e-commerce demo)
+  - "/shop" - Main shopping interface (e-commerce demo)
   - "/checkout" - Shopping cart checkout
   - "/profile" - User profile management
   - "/seller-application" - Multi-step seller onboarding

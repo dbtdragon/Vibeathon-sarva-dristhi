@@ -15,13 +15,13 @@ export default function Landing() {
           {/* Main Heading */}
           <div className="space-y-6">
             <h1 className="text-7xl font-bold text-gray-900 tracking-tight" data-testid="text-hero-title">
-              Vibeazon
+              Sarva Drishti
             </h1>
             <p className="text-3xl font-semibold text-blue-600" data-testid="text-hero-subtitle">
-              Technology for Everyone
+              AI-Powered Screen Reader for the Visually Impaired
             </p>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed" data-testid="text-hero-description">
-              An AI-powered screen reader that makes any website accessible. Experience the web through intelligent audio guidance, AI explanations, and keyboard announcements.
+              Sarva Drishti empowers visually impaired individuals to navigate the entire web with confidence. Like a trusted service companion, it provides intelligent voice guidance, AI image descriptions, and contextual explanations on any website you visit. One screen reader. Every website. True digital independence.
             </p>
           </div>
 
