@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image, MousePointer, Hand, Keyboard, Clock } from "lucide-react";
+import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image, MousePointer, Hand, Keyboard, Clock, Chrome, Zap, Globe } from "lucide-react";
 import heroImage from "@assets/hackathon2_1762634094830.jpg";
 
 export default function Landing() {
@@ -194,6 +194,60 @@ export default function Landing() {
                     Click and hold any image for 1 second to receive AI-generated visual descriptions.
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Chrome Extension Section */}
+          <div className="pt-32 max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <div className="inline-flex items-center justify-center space-x-3 mb-6">
+                <Chrome className="w-12 h-12 text-blue-600" />
+                <h2 className="text-5xl font-bold text-slate-900" data-testid="text-chrome-header">
+                  Chrome Extension
+                </h2>
+              </div>
+              <div className="w-32 h-1.5 bg-gradient-to-r from-blue-500 to-indigo-600 mx-auto rounded-full mb-8"></div>
+              <p className="text-xl text-slate-700 leading-relaxed max-w-3xl mx-auto">
+                Our vision is to bring Sarva Drishti to every corner of the web. A Chrome extension would inject all these accessibility features into any website you visit.
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              <div className="flex items-start space-x-5" data-testid="chrome-feature-universal">
+                <Globe className="w-8 h-8 text-blue-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Universal Accessibility</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Install once, access anywhere. The extension would automatically enable hover-to-read, keyboard announcements, and AI explanations on every website you browse—from shopping sites to news portals to social media.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-5" data-testid="chrome-feature-seamless">
+                <Zap className="w-8 h-8 text-indigo-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Seamless Integration</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    The extension would work silently in the background, detecting all interactive elements, images, and text on any webpage. No website modifications needed—just browse as usual while Sarva Drishti provides intelligent assistance.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start space-x-5" data-testid="chrome-feature-persistent">
+                <Volume2 className="w-8 h-8 text-emerald-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Persistent Settings</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Your preferences travel with you. Enable the screen reader once, and it stays active across all tabs and websites. Customize voice settings, speech rate, and AI explanation preferences that persist throughout your browsing session.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 mt-12 border border-blue-200/50">
+                <p className="text-center text-lg text-slate-700 leading-relaxed">
+                  <span className="font-semibold text-slate-900">The future of web accessibility:</span> One extension. Every website. True digital independence for everyone.
+                </p>
               </div>
             </div>
           </div>
