@@ -66,7 +66,7 @@ const colorBlindnessQuestions: Question[] = [
     question: "What number do you see in this circle?",
     description: "Look carefully at the colored dots pattern below",
     options: [
-      { text: "7", colorBlindnessTypes: [] },
+      { text: "15", colorBlindnessTypes: [] },
       { text: "12", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
       { text: "3", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
     ],
