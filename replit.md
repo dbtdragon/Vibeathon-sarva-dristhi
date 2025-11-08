@@ -232,3 +232,35 @@ Preferred communication style: Simple, everyday language.
   - Tested email change with uniqueness validation
   - Confirmed cancel discards unsaved changes
   - All profile editing tests passing successfully
+
+### Accessibility Features - Screen Reader & AI Explanations
+- **Screen Reader Feature**
+  - Hover-to-read text-to-speech using Web Speech API
+  - Toggle button in header to enable/disable screen reader
+  - LocalStorage persistence for user preference
+  - Reads buttons, links, headings, images (alt text), form inputs
+  - Automatic speech synthesis for interactive elements
+  
+- **Long-Press Detection & Beep Sound**
+  - 2-second click-and-hold triggers beep sound via Web Audio API
+  - Visual feedback with brief highlight effect on pressed element
+  - Works on buttons, links, paragraphs, headings, and other text elements
+  - Proper timer cancellation when mouse leaves element
+  - Non-destructive class management preserves existing component styles
+  
+- **AI-Powered Text Explanations**
+  - OpenAI GPT-5 integration for context-aware text explanations
+  - POST `/api/explain` endpoint accepts text and context
+  - After long-press beep, AI generates one-sentence explanation
+  - Explanation automatically spoken via Web Speech API
+  - Context extraction includes: element type, location (navigation/card), surrounding content
+  - Error handling with toast notifications for API failures
+  - Works independently of screen reader toggle (forced speech synthesis)
+  
+- **Technical Implementation**
+  - `server/aiExplain.ts` - OpenAI GPT-5 API integration with context-aware prompts
+  - `client/src/components/ScreenReader.tsx` - React Context for speech synthesis
+  - `client/src/components/LongPressDetector.tsx` - Long-press detection and AI integration
+  - `client/src/lib/beep.ts` - Web Audio API beep sound generation
+  - Express middleware with JSON body parsing for API requests
+  - Graceful error handling for quota limits and network failures
