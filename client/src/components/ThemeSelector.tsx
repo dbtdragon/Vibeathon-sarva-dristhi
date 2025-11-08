@@ -10,45 +10,45 @@ import {
 const colorThemes = [
   {
     id: 'blue',
-    name: 'Electric Blue',
-    primary: '217 91% 60%',
-    accent: '25 95% 53%',
-    description: 'Bold blue with orange accent',
+    name: 'Ocean Blue',
+    primary: '210 100% 50%',
+    accent: '25 100% 50%',
+    description: 'Blue & orange - universal accessibility',
   },
   {
     id: 'purple',
-    name: 'Royal Purple',
-    primary: '271 91% 65%',
-    accent: '142 76% 36%',
-    description: 'Rich purple with green accent',
+    name: 'Violet Dream',
+    primary: '270 70% 50%',
+    accent: '50 100% 50%',
+    description: 'Purple & yellow - high contrast',
   },
   {
-    id: 'emerald',
-    name: 'Emerald Green',
-    primary: '160 84% 39%',
-    accent: '346 77% 50%',
-    description: 'Fresh green with pink accent',
+    id: 'teal',
+    name: 'Teal Wave',
+    primary: '180 70% 40%',
+    accent: '10 85% 60%',
+    description: 'Teal & coral - warm contrast',
   },
   {
-    id: 'rose',
-    name: 'Rose Pink',
-    primary: '330 81% 60%',
-    accent: '262 83% 58%',
-    description: 'Vibrant pink with purple accent',
+    id: 'indigo',
+    name: 'Indigo Night',
+    primary: '240 60% 50%',
+    accent: '40 100% 50%',
+    description: 'Indigo & amber - classic pair',
   },
   {
-    id: 'sunset',
-    name: 'Sunset Orange',
-    primary: '24 95% 53%',
-    accent: '199 89% 48%',
-    description: 'Warm orange with cyan accent',
+    id: 'cyan',
+    name: 'Cyan Splash',
+    primary: '185 70% 45%',
+    accent: '320 75% 55%',
+    description: 'Cyan & magenta - vibrant duo',
   },
   {
-    id: 'ocean',
-    name: 'Ocean Teal',
-    primary: '173 80% 40%',
-    accent: '43 96% 56%',
-    description: 'Cool teal with yellow accent',
+    id: 'navy',
+    name: 'Navy Gold',
+    primary: '220 80% 35%',
+    accent: '45 100% 50%',
+    description: 'Navy & gold - professional elegance',
   },
 ];
 
@@ -100,7 +100,7 @@ export default function ThemeSelector() {
           <div className="space-y-2">
             <h3 className="font-bold text-lg">Choose Your Color</h3>
             <p className="text-sm text-muted-foreground">
-              Pick a vibrant theme to personalize your experience
+              All themes designed for color-blind accessibility with high-contrast pairings
             </p>
           </div>
           
