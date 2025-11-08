@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
 import { ScreenReader } from "@/components/ScreenReader";
 import { LongPressDetector } from "@/components/LongPressDetector";
+import Landing from "@/pages/Landing";
 import Home from "@/pages/Home";
 import Checkout from "@/pages/Checkout";
 import Profile from "@/pages/Profile";
@@ -15,7 +16,8 @@ import NotFound from "@/pages/not-found";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
+      <Route path="/" component={Landing} />
+      <Route path="/shop" component={Home} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/profile" component={Profile} />
       <Route path="/seller-application" component={SellerApplication} />
