@@ -666,8 +666,7 @@ export default function Home() {
       <ScreenReaderAnnouncement message={announcement} />
       
       <Header
-        onLoginClick={() => openAuthModal('login')}
-        onRegisterClick={() => openAuthModal('register')}
+        onProfileClick={() => setLocation('/profile')}
         onSellerClick={() => setSellerModalOpen(true)}
         onCartClick={() => setCartSheetOpen(true)}
         onSearch={setSearchQuery}

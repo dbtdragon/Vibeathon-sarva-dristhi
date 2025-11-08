@@ -1,11 +1,13 @@
 import { Button } from "@/components/ui/button";
-import { ShoppingCart, Laptop, User } from "lucide-react";
+import { ShoppingCart, Laptop, User, UserCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import SearchBar from "./SearchBar";
+import { useAuth } from "@/hooks/useAuth";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { User as UserType } from "@shared/schema";
 
 interface HeaderProps {
-  onLoginClick: () => void;
-  onRegisterClick: () => void;
+  onProfileClick: () => void;
   onSellerClick: () => void;
   onCartClick: () => void;
   onSearch: (query: string) => void;
@@ -14,14 +16,15 @@ interface HeaderProps {
 }
 
 export default function Header({ 
-  onLoginClick, 
-  onRegisterClick, 
+  onProfileClick,
   onSellerClick,
   onCartClick,
   onSearch,
   cartItemCount = 0,
   searchSuggestions = []
 }: HeaderProps) {
+  const { user: rawUser, isAuthenticated } = useAuth();
+  const user = rawUser as UserType | undefined;
   return (
     <header 
       className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b shadow-sm"
@@ -45,33 +48,70 @@ export default function Header({
           />
 
           <nav className="flex items-center gap-3" role="navigation" aria-label="User actions">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={onLoginClick}
-              data-testid="button-login"
-              className="rounded-md"
-              aria-label="Login to your account"
-            >
-              <User className="w-5 h-5" aria-hidden="true" />
-            </Button>
-            <Button
-              onClick={onRegisterClick}
-              data-testid="button-register"
-              className="rounded-md px-5"
-              aria-label="Sign up for new account"
-            >
-              Sign Up
-            </Button>
-            <Button
-              variant="outline"
-              onClick={onSellerClick}
-              data-testid="button-become-seller"
-              className="rounded-md px-5"
-              aria-label="Become a seller on TechLaptop"
-            >
-              Sell
-            </Button>
+            {isAuthenticated ? (
+              <>
+                <Button
+                  variant="ghost"
+                  onClick={onProfileClick}
+                  data-testid="button-profile"
+                  className="rounded-md flex items-center gap-2 px-3"
+                  aria-label="View your profile"
+                >
+                  <Avatar className="w-7 h-7">
+                    <AvatarImage 
+                      src={user?.profileImageUrl || undefined} 
+                      alt={user?.firstName || "User"}
+                      className="object-cover"
+                    />
+                    <AvatarFallback className="text-xs bg-primary text-primary-foreground">
+                      {user?.firstName?.[0] || user?.email?.[0] || "U"}
+                    </AvatarFallback>
+                  </Avatar>
+                  <span className="text-sm font-medium hidden md:inline">
+                    {user?.firstName || "Profile"}
+                  </span>
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={onSellerClick}
+                  data-testid="button-become-seller"
+                  className="rounded-md px-5"
+                  aria-label="Become a seller on TechLaptop"
+                >
+                  Sell
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => window.location.href = "/api/login"}
+                  data-testid="button-login"
+                  className="rounded-md"
+                  aria-label="Login to your account"
+                >
+                  <User className="w-5 h-5" aria-hidden="true" />
+                </Button>
+                <Button
+                  onClick={() => window.location.href = "/api/login"}
+                  data-testid="button-register"
+                  className="rounded-md px-5"
+                  aria-label="Sign up for new account"
+                >
+                  Sign Up
+                </Button>
+                <Button
+                  variant="outline"
+                  onClick={onSellerClick}
+                  data-testid="button-become-seller"
+                  className="rounded-md px-5"
+                  aria-label="Become a seller on TechLaptop"
+                >
+                  Sell
+                </Button>
+              </>
+            )}
             <Button
               size="icon"
               variant="outline"
