@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image, MousePointer, Hand, Keyboard, Clock, Chrome, Zap, Globe } from "lucide-react";
+import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image, MousePointer, Hand, Keyboard, Clock, Chrome, Zap, Globe, ToggleRight } from "lucide-react";
 import heroImage from "@assets/hackathon2_1762634094830.jpg";
 
 export default function Landing() {
@@ -152,6 +152,17 @@ export default function Landing() {
             <div className="w-24 h-1.5 bg-gradient-to-r from-purple-500 to-pink-600 mx-auto rounded-full mb-16"></div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-10 max-w-4xl mx-auto">
+              {/* Toggle Screen Reader */}
+              <div className="flex items-start space-x-5" data-testid="usage-toggle">
+                <ToggleRight className="w-8 h-8 text-green-600 shrink-0 mt-1" />
+                <div>
+                  <h3 className="text-xl font-semibold text-slate-900 mb-2">Toggle Screen Reader On</h3>
+                  <p className="text-slate-600 leading-relaxed">
+                    Toggle the screen reader on to access all the features. Find the toggle button in the header to enable voice guidance and AI assistance.
+                  </p>
+                </div>
+              </div>
+
               {/* Hover to Read */}
               <div className="flex items-start space-x-5" data-testid="usage-hover">
                 <MousePointer className="w-8 h-8 text-blue-600 shrink-0 mt-1" />
