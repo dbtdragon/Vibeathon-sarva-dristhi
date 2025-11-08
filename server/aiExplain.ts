@@ -21,7 +21,11 @@ export async function explainText(text: string, context?: string): Promise<strin
       contents: userPrompt,
     });
 
-    return response.text?.trim() || "Unable to generate explanation.";
+    const explanation = response.text || 
+      response.candidates?.[0]?.content?.parts?.map((part: any) => part.text ?? "").join("") ||
+      "Unable to generate explanation.";
+    
+    return explanation.trim();
   } catch (error) {
     console.error("Error generating AI explanation:", error);
     throw new Error("Failed to generate explanation");
