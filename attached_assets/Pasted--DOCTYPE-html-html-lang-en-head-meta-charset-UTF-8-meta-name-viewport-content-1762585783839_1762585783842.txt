@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechLaptop Store - Buy & Sell Laptops</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .search-container {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e3c72;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-btn:hover {
+            background: #2a5298;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-login {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .btn-register {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-seller {
+            background: #ff6b35;
+            color: white;
+            border: 2px solid #ff6b35;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 100px;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+        }
+
+        /* Filters */
+        .filters {
+            max-width: 1400px;
+            margin: 0 auto 2rem;
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #1e3c72;
+            color: #1e3c72;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: #1e3c72;
+            color: white;
+        }
+
+        /* Products Grid */
+        .products-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            background: #f8f9fa;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-brand {
+            color: #666;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            color: #333;
+        }
+
+        .product-specs {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0.5rem 0;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e3c72;
+            margin: 1rem 0;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-cart {
+            flex: 1;
+            background: #1e3c72;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-cart:hover {
+            background: #2a5298;
+        }
+
+        .btn-details {
+            flex: 1;
+            background: transparent;
+            color: #1e3c72;
+            padding: 12px;
+            border: 2px solid #1e3c72;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-details:hover {
+            background: #1e3c72;
+            color: white;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 400px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            color: #1e3c72;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: #1e3c72;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-submit:hover {
+            background: #2a5298;
+        }
+
+        /* Footer */
+        footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .search-container {
+                order: 3;
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">💻 TechLaptop</a>
+            
+            <div class="search-container">
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search for laptops...">
+                <button class="search-btn" onclick="searchLaptops()">Search</button>
+            </div>
+
+            <div class="header-actions">
+                <button class="btn btn-login" onclick="openModal('login')">Login</button>
+                <button class="btn btn-register" onclick="openModal('register')">Register</button>
+                <button class="btn btn-seller" onclick="openModal('seller')">Become a Seller</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <div class="hero">
+            <h1>Find Your Perfect Laptop</h1>
+            <p>Premium laptops at the best prices</p>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">All Laptops</button>
+            <button class="filter-btn" onclick="filterProducts('gaming')">Gaming</button>
+            <button class="filter-btn" onclick="filterProducts('business')">Business</button>
+            <button class="filter-btn" onclick="filterProducts('ultrabook')">Ultrabooks</button>
+            <button class="filter-btn" onclick="filterProducts('budget')">Budget Friendly</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-container">
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('login')">&times;</span>
+            <h2>Login</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('register')">&times;</span>
+            <h2>Register</h2>
+            <form onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn-submit">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Seller Modal -->
+    <div id="sellerModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('seller')">&times;</span>
+            <h2>Become a Seller</h2>
+            <form onsubmit="handleSeller(event)">
+                <div class="form-group">
+                    <label>Business Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Business Address</label>
+                    <input type="text" required>
+                </div>
+                <button type="submit" class="btn-submit">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Product Details Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close-modal" onclick="closeModal('details')">&times;</span>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 TechLaptop Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Laptop Products Data with Real Images
+        const laptops = [
+            {
+                id: 1,
+                brand: "Dell",
+                name: "Dell XPS 15",
+                specs: "Intel i7, 16GB RAM, 512GB SSD",
+                price: "$1,299",
+                category: "ultrabook",
+                image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=800&q=80",
+                features: {
+                    processor: "Intel Core i7-13700H (14-core, up to 5.0GHz)",
+                    ram: "16GB DDR5 4800MHz (expandable to 64GB)",
+                    storage: "512GB PCIe NVMe SSD",
+                    display: "15.6\" FHD+ (1920x1200) InfinityEdge Display",
+                    graphics: "Intel Iris Xe Graphics",
+                    battery: "86Wh battery, up to 12 hours",
+                    weight: "1.86 kg (4.1 lbs)",
+                    ports: "2x Thunderbolt 4, USB-C, SD card reader, 3.5mm jack",
+                    os: "Windows 11 Pro",
+                    warranty: "1-year Premium Support"
+                }
+            },
+            {
+                id: 2,
+                brand: "Apple",
+                name: "MacBook Pro 14",
+                specs: "M3 Pro, 18GB RAM, 512GB SSD",
+                price: "$1,999",
+                category: "business",
+                image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=800&q=80",
+                features: {
+                    processor: "Apple M3 Pro chip (12-core CPU, 18-core GPU)",
+                    ram: "18GB Unified Memory",
+                    storage: "512GB SSD",
+                    display: "14.2\" Liquid Retina XDR display (3024x1964)",
+                    graphics: "Integrated 18-core GPU",
+                    battery: "Up to 18 hours video playback",
+                    weight: "1.55 kg (3.4 lbs)",
+                    ports: "3x Thunderbolt 4, HDMI, SD card, MagSafe 3",
+                    os: "macOS Sonoma",
+                    warranty: "1-year limited warranty + 90 days support"
+                }
+            },
+            {
+                id: 3,
+                brand: "ASUS",
+                name: "ASUS ROG Strix G15",
+                specs: "AMD Ryzen 9, RTX 4060, 16GB RAM",
+                price: "$1,499",
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800&q=80",
+                features: {
+                    processor: "AMD Ryzen 9 7940HS (8-core, up to 5.2GHz)",
+                    ram: "16GB DDR5 4800MHz (expandable to 32GB)",
+                    storage: "1TB PCIe 4.0 NVMe SSD",
+                    display: "15.6\" FHD (1920x1080) 165Hz, 3ms response",
+                    graphics: "NVIDIA GeForce RTX 4060 8GB GDDR6",
+                    battery: "90Wh battery, up to 8 hours",
+                    weight: "2.3 kg (5.07 lbs)",
+                    ports: "USB-C 3.2, 3x USB-A 3.2, HDMI 2.1, RJ45, 3.5mm",
+                    os: "Windows 11 Home",
+                    warranty: "2-year global warranty"
+                }
+            },
+            {
+                id: 4,
+                brand: "HP",
+                name: "HP Pavilion 15",
+                specs: "Intel i5, 8GB RAM, 256GB SSD",
+                price: "$649",
+                category: "budget",
+                image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=800&q=80",
+                features: {
+                    processor: "Intel Core i5-1235U (10-core, up to 4.4GHz)",
+                    ram: "8GB DDR4 3200MHz",
+                    storage: "256GB PCIe NVMe SSD",
+                    display: "15.6\" FHD (1920x1080) Anti-glare",
+                    graphics: "Intel Iris Xe Graphics",
+                    battery: "41Wh battery, up to 8 hours",
+                    weight: "1.75 kg (3.86 lbs)",
+                    ports: "USB-C, 2x USB-A, HDMI, SD card, 3.5mm jack",
+                    os: "Windows 11 Home",
+                    warranty: "1-year limited warranty"
+                }
+            },
+            {
+                id: 5,
+                brand: "Lenovo",
+                name: "Lenovo ThinkPad X1",
+                specs: "Intel i7, 16GB RAM, 1TB SSD",
+                price: "$1,599",
+                category: "business",
+                image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=800&q=80",
+                features: {
+                    processor: "Intel Core i7-1355U (10-core, up to 5.0GHz)",
+                    ram: "16GB LPDDR5 6400MHz (soldered)",
+                    storage: "1TB PCIe 4.0 NVMe SSD",
+                    display: "14\" WUXGA (1920x1200) IPS, 400 nits",
+                    graphics: "Intel Iris Xe Graphics",
+                    battery: "57Wh battery, up to 14 hours",
+                    weight: "1.12 kg (2.48 lbs)",
+                    ports: "2x Thunderbolt 4, 2x USB-A 3.2, HDMI 2.0",
+                    os: "Windows 11 Pro",
+                    warranty: "3-year Premier Support"
+                }
+            },
+            {
+                id: 6,
+                brand: "MSI",
+                name: "MSI Katana GF66",
+                specs: "Intel i7, RTX 3060, 16GB RAM",
+                price: "$1,199",
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800&q=80",
+                features: {
+                    processor: "Intel Core i7-12650H (10-core, up to 4.7GHz)",
+                    ram: "16GB DDR4 3200MHz (2x8GB)",
+                    storage: "512GB NVMe SSD",
+                    display: "15.6\" FHD (1920x1080) 144Hz IPS",
+                    graphics: "NVIDIA GeForce RTX 3060 6GB GDDR6",
+                    battery: "53.5Wh battery, up to 6 hours",
+                    weight: "2.25 kg (4.96 lbs)",
+                    ports: "USB-C, 3x USB-A, HDMI, RJ45, 3.5mm combo",
+                    os: "Windows 11 Home",
+                    warranty: "2-year limited warranty"
+                }
+            },
+            {
+                id: 7,
+                brand: "Acer",
+                name: "Acer Aspire 5",
+                specs: "AMD Ryzen 5, 8GB RAM, 512GB SSD",
+                price: "$549",
+                category: "budget",
+                image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=800&q=80",
+                features: {
+                    processor: "AMD Ryzen 5 7530U (6-core, up to 4.5GHz)",
+                    ram: "8GB DDR4 3200MHz (expandable to 32GB)",
+                    storage: "512GB NVMe SSD",
+                    display: "15.6\" FHD (1920x1080) IPS",
+                    graphics: "AMD Radeon Graphics",
+                    battery: "50Wh battery, up to 9 hours",
+                    weight: "1.77 kg (3.9 lbs)",
+                    ports: "USB-C, 2x USB-A, HDMI, RJ45, 3.5mm jack",
+                    os: "Windows 11 Home",
+                    warranty: "1-year international warranty"
+                }
+            },
+            {
+                id: 8,
+                brand: "Microsoft",
+                name: "Surface Laptop 5",
+                specs: "Intel i7, 16GB RAM, 512GB SSD",
+                price: "$1,399",
+                category: "ultrabook",
+                image: "https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=800&q=80",
+                features: {
+                    processor: "Intel Core i7-1255U (10-core, up to 4.7GHz)",
+                    ram: "16GB LPDDR5x RAM",
+                    storage: "512GB PCIe SSD (removable)",
+                    display: "13.5\" PixelSense (2256x1504) touchscreen",
+                    graphics: "Intel Iris Xe Graphics",
+                    battery: "Up to 18 hours typical usage",
+                    weight: "1.27 kg (2.8 lbs)",
+                    ports: "USB-C, USB-A, Surface Connect, 3.5mm jack",
+                    os: "Windows 11 Home",
+                    warranty: "1-year limited hardware warranty"
+                }
+            },
+            {
+                id: 9,
+                brand: "Razer",
+                name: "Razer Blade 15",
+                specs: "Intel i9, RTX 4070, 32GB RAM",
+                price: "$2,499",
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=800&q=80",
+                features: {
+                    processor: "Intel Core i9-13950HX (24-core, up to 5.5GHz)",
+                    ram: "32GB DDR5 5600MHz (dual-channel)",
+                    storage: "1TB PCIe Gen 4 SSD",
+                    display: "15.6\" QHD (2560x1440) 240Hz, G-Sync",
+                    graphics: "NVIDIA GeForce RTX 4070 8GB GDDR6",
+                    battery: "80Wh battery, up to 6 hours",
+                    weight: "2.01 kg (4.4 lbs)",
+                    ports: "Thunderbolt 4, 3x USB-A, HDMI 2.1, 3.5mm",
+                    os: "Windows 11 Home",
+                    warranty: "1-year limited warranty"
+                }
+            },
+            {
+                id: 10,
+                brand: "LG",
+                name: "LG Gram 17",
+                specs: "Intel i7, 16GB RAM, 512GB SSD",
+                price: "$1,699",
+                category: "ultrabook",
+                image: "https://images.unsplash.com/photo-1611078489935-0cb964de46d6?w=800&q=80",
+                features: {
+                    processor: "Intel Core i7-1360P (12-core, up to 5.0GHz)",
+                    ram: "16GB LPDDR5 6000MHz",
+                    storage: "512GB NVMe SSD",
+                    display: "17\" WQXGA (2560x1600) IPS, DCI-P3 99%",
+                    graphics: "Intel Iris Xe Graphics",
+                    battery: "80Wh battery, up to 19.5 hours",
+                    weight: "1.35 kg (2.98 lbs) - Ultra lightweight!",
+                    ports: "2x Thunderbolt 4, 2x USB-A, HDMI, microSD",
+                    os: "Windows 11 Home",
+                    warranty: "2-year limited warranty"
+                }
+            },
+            {
+                id: 11,
+                brand: "Samsung",
+                name: "Samsung Galaxy Book3",
+                specs: "Intel i5, 8GB RAM, 256GB SSD",
+                price: "$899",
+                category: "business",
+                image: "https://images.unsplash.com/photo-1629131726692-1accd0c53ce0?w=800&q=80",
+                features: {
+                    processor: "Intel Core i5-1335U (10-core, up to 4.6GHz)",
+                    ram: "8GB LPDDR4x RAM",
+                    storage: "256GB NVMe SSD",
+                    display: "15.6\" FHD (1920x1080) AMOLED",
+                    graphics: "Intel Iris Xe Graphics",
+                    battery: "54Wh battery, up to 13 hours",
+                    weight: "1.58 kg (3.48 lbs)",
+                    ports: "2x USB-C, USB-A, HDMI, microSD, 3.5mm",
+                    os: "Windows 11 Home",
+                    warranty: "1-year limited warranty"
+                }
+            },
+            {
+                id: 12,
+                brand: "Alienware",
+                name: "Alienware M15 R7",
+                specs: "Intel i9, RTX 4080, 32GB RAM",
+                price: "$2,799",
+                category: "gaming",
+                image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=800&q=80",
+                features: {
+                    processor: "Intel Core i9-12900H (14-core, up to 5.0GHz)",
+                    ram: "32GB DDR5 4800MHz (2x16GB)",
+                    storage: "1TB PCIe NVMe SSD + 1TB HDD",
+                    display: "15.6\" FHD (1920x1080) 360Hz, 1ms, G-Sync",
+                    graphics: "NVIDIA GeForce RTX 4080 12GB GDDR6",
+                    battery: "86Wh battery, up to 5 hours",
+                    weight: "2.69 kg (5.93 lbs)",
+                    ports: "Thunderbolt 4, 3x USB-A, HDMI 2.1, Mini DP",
+                    os: "Windows 11 Home",
+                    warranty: "2-year premium support"
+                }
+            }
+        ];
+
+        let currentFilter = 'all';
+
+        // Display Products
+        function displayProducts(products) {
+            const grid = document.getElementById('productsGrid');
+            grid.innerHTML = '';
+
+            products.forEach(laptop => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${laptop.image}" alt="${laptop.name}" class="product-image">
+                    <div class="product-info">
+                        <div class="product-brand">${laptop.brand}</div>
+                        <h3 class="product-name">${laptop.name}</h3>
+                        <p class="product-specs">${laptop.specs}</p>
+                        <div class="product-price">${laptop.price}</div>
+                        <div class="product-actions">
+                            <button class="btn-cart" onclick="addToCart(${laptop.id})">Add to Cart</button>
+                            <button class="btn-details" onclick="viewDetails(${laptop.id})">Details</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filter and display
+            const filtered = category === 'all' 
+                ? laptops 
+                : laptops.filter(laptop => laptop.category === category);
+            
+            displayProducts(filtered);
+        }
+
+        // Search Laptops
+        function searchLaptops() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = laptops.filter(laptop => 
+                laptop.name.toLowerCase().includes(searchTerm) ||
+                laptop.brand.toLowerCase().includes(searchTerm) ||
+                laptop.specs.toLowerCase().includes(searchTerm)
+            );
+            displayProducts(filtered);
+        }
+
+        // Modal Functions
+        function openModal(type) {
+            document.getElementById(${type}Modal).classList.add('show');
+        }
+
+        function closeModal(type) {
+            document.getElementById(${type}Modal).classList.remove('show');
+        }
+
+        // Form Handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            alert('Login successful! Welcome back!');
+            closeModal('login');
+        }
+
+        function handleRegister(event) {
+            event.preventDefault();
+            alert('Registration successful! Welcome to TechLaptop!');
+            closeModal('register');
+        }
+
+        function handleSeller(event) {
+            event.preventDefault();
+            alert('Seller application submitted! We will review and contact you soon.');
+            closeModal('seller');
+        }
+
+        // Product Actions
+        function addToCart(id) {
+            const laptop = laptops.find(l => l.id === id);
+            alert(${laptop.name} added to cart!);
+        }
+
+        function viewDetails(id) {
+            const laptop = laptops.find(l => l.id === id);
+            const features = laptop.features;
+            
+            const detailsHTML = `
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start;">
+                    <div>
+                        <img src="${laptop.image}" alt="${laptop.name}" style="width: 100%; border-radius: 10px;">
+                    </div>
+                    <div>
+                        <div style="color: #666; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">${laptop.brand}</div>
+                        <h2 style="color: #1e3c72; margin: 0.5rem 0 1rem 0;">${laptop.name}</h2>
+                        <div style="font-size: 2rem; font-weight: bold; color: #1e3c72; margin-bottom: 1.5rem;">${laptop.price}</div>
+                        
+                        <h3 style="color: #1e3c72; margin: 1.5rem 0 1rem 0;">Detailed Specifications</h3>
+                        
+                        <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem;">
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">🔷 Processor:</strong><br>
+                                <span style="color: #555;">${features.processor}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">💾 Memory:</strong><br>
+                                <span style="color: #555;">${features.ram}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">💿 Storage:</strong><br>
+                                <span style="color: #555;">${features.storage}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">🖥 Display:</strong><br>
+                                <span style="color: #555;">${features.display}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">🎮 Graphics:</strong><br>
+                                <span style="color: #555;">${features.graphics}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">🔋 Battery:</strong><br>
+                                <span style="color: #555;">${features.battery}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">⚖ Weight:</strong><br>
+                                <span style="color: #555;">${features.weight}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">🔌 Ports:</strong><br>
+                                <span style="color: #555;">${features.ports}</span>
+                            </div>
+                            
+                            <div style="margin-bottom: 1rem;">
+                                <strong style="color: #1e3c72;">💻 Operating System:</strong><br>
+                                <span style="color: #555;">${features.os}</span>
+                            </div>
+                            
+                            <div>
+                                <strong style="color: #1e3c72;">✅ Warranty:</strong><br>
+                                <span style="color: #555;">${features.warranty}</span>
+                            </div>
+                        </div>
+                        
+                        <button onclick="addToCart(${laptop.id}); closeModal('details');" style="width: 100%; background: #1e3c72; color: white; padding: 15px; border: none; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; margin-top: 1rem;">
+                            Add to Cart - ${laptop.price}
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('productDetails').innerHTML = detailsHTML;
+            openModal('details');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('show');
+            }
+        }
+
+        // Initialize
+        displayProducts(laptops);
+
+        // Search on Enter key
+        document.getElementById('searchInput').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                searchLaptops();
+            }
+        });
+    </script>
+</body>
+</html>
