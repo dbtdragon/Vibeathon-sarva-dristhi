@@ -152,6 +152,9 @@ export default function Landing() {
             <p className="text-base text-slate-500">
               Powered by Google Gemini AI, Web Speech API, and modern web technologies
             </p>
+            <p className="text-base text-slate-600 font-medium">
+              Built by team NeverEndingVibes
+            </p>
           </div>
         </div>
       </div>
