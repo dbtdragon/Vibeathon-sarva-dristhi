@@ -4,6 +4,7 @@ import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 import { storage } from "./storage";
 import { createSimpleAuthRouter } from "./simpleAuth";
+import { explainText } from "./aiExplain";
 
 const PgSession = connectPgSimple(session);
 
@@ -32,7 +33,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Simple auth routes
   app.use('/api/auth', createSimpleAuthRouter(storage));
 
-  // Future routes will go here
+  // AI explanation endpoint
+  app.post('/api/explain', async (req, res) => {
+    try {
+      const { text, context } = req.body;
+      
+      if (!text || typeof text !== 'string') {
+        return res.status(400).json({ error: 'Text is required' });
+      }
+
+      const explanation = await explainText(text, context);
+      res.json({ explanation });
+    } catch (error) {
+      console.error('Error in /api/explain:', error);
+      res.status(500).json({ error: 'Failed to generate explanation' });
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;

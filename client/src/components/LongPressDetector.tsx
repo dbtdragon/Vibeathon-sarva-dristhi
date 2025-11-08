@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { playBeep } from '@/lib/beep';
+import { useScreenReaderContext } from './ScreenReader';
+import { useToast } from '@/hooks/use-toast';
 
 interface LongPressDetectorProps {
   children: React.ReactNode;
@@ -8,7 +10,40 @@ interface LongPressDetectorProps {
 
 const LONG_PRESS_DURATION = 2000; // 2 seconds
 
+function getElementContext(element: HTMLElement): string {
+  // Try to get contextual information about the element
+  const contexts: string[] = [];
+  
+  // Check if it's a product card or similar
+  const card = element.closest('[data-testid*="card"]');
+  if (card) {
+    const heading = card.querySelector('h1, h2, h3, h4, h5, h6');
+    if (heading?.textContent) {
+      contexts.push(`in product: ${heading.textContent.trim()}`);
+    }
+  }
+  
+  // Check if it's in a navigation
+  const nav = element.closest('nav, header');
+  if (nav) {
+    contexts.push('navigation element');
+  }
+  
+  // Check tag type for context
+  if (element.tagName === 'BUTTON') {
+    contexts.push('button');
+  } else if (element.tagName === 'A') {
+    contexts.push('link');
+  } else if (['H1', 'H2', 'H3', 'H4', 'H5', 'H6'].includes(element.tagName)) {
+    contexts.push('heading');
+  }
+  
+  return contexts.join(', ');
+}
+
 export function LongPressDetector({ children, onLongPress }: LongPressDetectorProps) {
+  const { speak } = useScreenReaderContext();
+  const { toast } = useToast();
   const pressTimerRef = useRef<number | null>(null);
   const pressedElementRef = useRef<HTMLElement | null>(null);
   const elementLeaveHandlerRef = useRef<((e: MouseEvent) => void) | null>(null);
@@ -63,9 +98,13 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
       target.addEventListener('mouseleave', leaveHandler);
 
       // Start timer for long press
-      pressTimerRef.current = window.setTimeout(() => {
+      pressTimerRef.current = window.setTimeout(async () => {
         // Long press detected - play beep
         playBeep();
+        
+        // Get text content and context for AI explanation
+        const textContent = target.textContent?.trim() || '';
+        const context = getElementContext(target);
         
         // Call optional callback
         if (onLongPress && pressedElementRef.current) {
@@ -90,7 +129,37 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
           if (!hadDuration) target.classList.remove('duration-200');
         }, 300);
 
-        // Clear after beep
+        // Get AI explanation and speak it
+        try {
+          const response = await fetch('/api/explain', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ text: textContent, context }),
+          });
+          
+          if (response.ok) {
+            const data = await response.json();
+            // Speak the AI explanation using screen reader (force = true to work even if screen reader is disabled)
+            speak(data.explanation, true);
+          } else {
+            const errorData = await response.json().catch(() => ({ error: 'Unknown error' }));
+            console.error('AI explanation failed:', errorData);
+            toast({
+              title: "AI Explanation Failed",
+              description: "Could not generate explanation. Please try again.",
+              variant: "destructive",
+            });
+          }
+        } catch (error) {
+          console.error('Failed to get AI explanation:', error);
+          toast({
+            title: "Connection Error",
+            description: "Could not reach the AI service.",
+            variant: "destructive",
+          });
+        }
+
+        // Clear after processing
         clearPressTimer();
       }, LONG_PRESS_DURATION);
     };
@@ -110,7 +179,7 @@ export function LongPressDetector({ children, onLongPress }: LongPressDetectorPr
       // Clean up any pending timer
       clearPressTimer();
     };
-  }, [onLongPress]);
+  }, [onLongPress, speak, toast]);
 
   return <>{children}</>;
 }

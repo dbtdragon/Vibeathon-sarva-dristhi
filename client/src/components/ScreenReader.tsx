@@ -4,7 +4,7 @@ interface ScreenReaderContextType {
   isEnabled: boolean;
   isSpeaking: boolean;
   isSupported: boolean;
-  speak: (text: string) => void;
+  speak: (text: string, force?: boolean) => void;
   stop: () => void;
   toggle: () => void;
 }
@@ -33,8 +33,9 @@ export function ScreenReader({ children }: ScreenReaderProps) {
     localStorage.setItem('screen-reader-enabled', isEnabled.toString());
   }, [isEnabled]);
 
-  const speak = useCallback((text: string) => {
-    if (!isEnabled || !text.trim() || !isSupported) return;
+  const speak = useCallback((text: string, force = false) => {
+    // Allow forced speech (e.g., for AI explanations) even when screen reader is disabled
+    if ((!isEnabled && !force) || !text.trim() || !isSupported) return;
 
     // Cancel any ongoing speech
     window.speechSynthesis.cancel();
