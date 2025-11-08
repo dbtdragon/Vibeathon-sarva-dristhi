@@ -214,35 +214,26 @@ export default function Landing() {
                 </p>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-6 text-left">
                 <div className="flex items-start space-x-5" data-testid="chrome-feature-universal">
                   <Globe className="w-8 h-8 text-blue-600 shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Universal Accessibility</h3>
-                    <p className="text-slate-600 leading-loose">
-                      Install once, access anywhere. The extension would automatically enable hover-to-read, keyboard announcements, and AI explanations on every website you browse—from shopping sites to news portals to social media.
-                    </p>
-                  </div>
+                  <p className="text-slate-600 leading-loose">
+                    <span className="text-xl font-semibold text-slate-900">Universal Accessibility:</span> Install once, access anywhere. The extension would automatically enable hover-to-read, keyboard announcements, and AI explanations on every website you browse—from shopping sites to news portals to social media.
+                  </p>
                 </div>
 
                 <div className="flex items-start space-x-5" data-testid="chrome-feature-seamless">
                   <Zap className="w-8 h-8 text-indigo-600 shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Seamless Integration</h3>
-                    <p className="text-slate-600 leading-loose">
-                      The extension would work silently in the background, detecting all interactive elements, images, and text on any webpage. No website modifications needed—just browse as usual while Sarva Drishti provides intelligent assistance.
-                    </p>
-                  </div>
+                  <p className="text-slate-600 leading-loose">
+                    <span className="text-xl font-semibold text-slate-900">Seamless Integration:</span> The extension would work silently in the background, detecting all interactive elements, images, and text on any webpage. No website modifications needed—just browse as usual while Sarva Drishti provides intelligent assistance.
+                  </p>
                 </div>
 
                 <div className="flex items-start space-x-5" data-testid="chrome-feature-persistent">
                   <Volume2 className="w-8 h-8 text-emerald-600 shrink-0 mt-1" />
-                  <div>
-                    <h3 className="text-xl font-semibold text-slate-900 mb-3">Persistent Settings</h3>
-                    <p className="text-slate-600 leading-loose">
-                      Your preferences travel with you. Enable the screen reader once, and it stays active across all tabs and websites. Customize voice settings, speech rate, and AI explanation preferences that persist throughout your browsing session.
-                    </p>
-                  </div>
+                  <p className="text-slate-600 leading-loose">
+                    <span className="text-xl font-semibold text-slate-900">Persistent Settings:</span> Your preferences travel with you. Enable the screen reader once, and it stays active across all tabs and websites. Customize voice settings, speech rate, and AI explanation preferences that persist throughout your browsing session.
+                  </p>
                 </div>
 
                 <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-8 mt-12 border border-blue-200/50">
