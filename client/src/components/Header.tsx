@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ShoppingCart, Laptop, User, UserCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import SearchBar from "./SearchBar";
+import ThemeSelector from "./ThemeSelector";
 import { useAuth } from "@/hooks/useAuth";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { User as UserType } from "@shared/schema";
@@ -116,6 +117,7 @@ export default function Header({
                 </Button>
               </>
             )}
+            <ThemeSelector />
             <Button
               size="icon"
               variant="outline"

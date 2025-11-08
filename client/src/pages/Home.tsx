@@ -748,7 +748,7 @@ export default function Home() {
             <span className="text-xl font-bold">TechLaptop</span>
           </div>
           <p className="text-muted-foreground" data-testid="text-footer">
-            © 2024 TechLaptop. Premium laptops at unbeatable prices.
+            © 2025 TechLaptop. Premium laptops at unbeatable prices.
           </p>
           <p className="text-sm text-muted-foreground">All prices shown in Indian Rupees (₹)</p>
         </div>
