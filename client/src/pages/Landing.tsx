@@ -52,8 +52,16 @@ export default function Landing() {
             </Button>
           </div>
 
+          {/* Features Section Header */}
+          <div className="pt-20">
+            <h2 className="text-5xl font-bold text-gray-900 mb-4" data-testid="text-features-header">
+              Exciting Features
+            </h2>
+            <div className="w-32 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
+          </div>
+
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
             <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-screen-reader">
               <div className="flex flex-col items-center space-y-4">
                 <div className="bg-blue-100 rounded-full p-6">
