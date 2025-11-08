@@ -74,6 +74,7 @@ Preferred communication style: Simple, everyday language.
 - POST `/api/auth/login` - Login with email/password credentials
 - POST `/api/auth/logout` - Destroy session and logout
 - GET `/api/auth/user` - Get current authenticated user (protected route)
+- PATCH `/api/auth/user` - Update user profile (firstName, lastName, email) (protected route)
 
 ### External Dependencies
 
@@ -114,6 +115,7 @@ Preferred communication style: Simple, everyday language.
 - POST `/api/auth/login` - Login with email and password
 - POST `/api/auth/logout` - Destroys user session
 - GET `/api/auth/user` - Returns authenticated user info
+- PATCH `/api/auth/user` - Update user profile (firstName, lastName, email)
 
 **Planned Endpoints** (using mock data)
 - Product CRUD operations
@@ -202,3 +204,31 @@ Preferred communication style: Simple, everyday language.
   - Registration, login, logout, and session persistence verified
   - Error handling for duplicate emails and invalid credentials confirmed
   - All tests passing successfully
+
+### Profile Editing Feature
+- **Profile Management**
+  - Added PATCH `/api/auth/user` endpoint allowing users to update their profile
+  - Users can edit first name, last name, and email address
+  - Email uniqueness validation prevents duplicate emails
+  - Session ownership verified before allowing updates
+  
+- **Profile Page Enhancement**
+  - Toggle between view mode and edit mode with "Edit Profile" button
+  - Form inputs for first name, last name, and email
+  - Save/Cancel buttons with proper state management
+  - Loading states during save operation
+  - Toast notifications for success and error feedback
+  - Form data automatically syncs with latest user data
+  
+- **Security & Data Integrity**
+  - Only authenticated users can update their own profile
+  - Existing password and profile image preserved during updates
+  - Email uniqueness enforced when changing email
+  - React Query cache invalidation ensures UI reflects changes
+  
+- **Testing**
+  - End-to-end profile editing tested with Playwright
+  - Verified edit mode toggle, field updates, and save functionality
+  - Tested email change with uniqueness validation
+  - Confirmed cancel discards unsaved changes
+  - All profile editing tests passing successfully
