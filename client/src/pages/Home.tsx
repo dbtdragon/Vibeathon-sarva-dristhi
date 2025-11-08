@@ -688,12 +688,12 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto space-y-16">
           <Hero />
           
-          <section id="products-section" className="space-y-8 animate-slide-up" aria-labelledby="products-heading">
-            <div className="text-center space-y-4">
-              <h2 id="products-heading" className="text-5xl md:text-6xl font-bold gradient-text">
+          <section id="products-section" className="space-y-8" aria-labelledby="products-heading">
+            <div className="text-center space-y-3">
+              <h2 id="products-heading" className="text-4xl md:text-5xl font-bold">
                 Browse Our Collection
               </h2>
-              <p className="text-muted-foreground text-xl font-light max-w-2xl mx-auto">
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Find the perfect laptop for your needs from our curated selection
               </p>
             </div>

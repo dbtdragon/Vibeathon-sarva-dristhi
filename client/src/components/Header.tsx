@@ -31,10 +31,10 @@ export default function Header({
       <div className="max-w-[1400px] mx-auto px-6 py-4">
         <div className="flex items-center gap-8 flex-wrap">
           <div className="flex items-center gap-3">
-            <div className="bg-primary p-2 rounded-xl" aria-hidden="true">
-              <Laptop className="w-6 h-6 text-primary-foreground" />
+            <div className="bg-primary p-2 rounded-md" aria-hidden="true">
+              <Laptop className="w-5 h-5 text-primary-foreground" />
             </div>
-            <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent" data-testid="text-logo">
+            <h1 className="text-xl font-bold" data-testid="text-logo">
               TechLaptop
             </h1>
           </div>
@@ -50,7 +50,7 @@ export default function Header({
               size="icon"
               onClick={onLoginClick}
               data-testid="button-login"
-              className="rounded-full"
+              className="rounded-md"
               aria-label="Login to your account"
             >
               <User className="w-5 h-5" aria-hidden="true" />
@@ -58,7 +58,7 @@ export default function Header({
             <Button
               onClick={onRegisterClick}
               data-testid="button-register"
-              className="rounded-full px-6"
+              className="rounded-md px-5"
               aria-label="Sign up for new account"
             >
               Sign Up
@@ -67,7 +67,7 @@ export default function Header({
               variant="outline"
               onClick={onSellerClick}
               data-testid="button-become-seller"
-              className="rounded-full px-6 border-2"
+              className="rounded-md px-5"
               aria-label="Become a seller on TechLaptop"
             >
               Sell
@@ -76,17 +76,16 @@ export default function Header({
               size="icon"
               variant="outline"
               onClick={onCartClick}
-              className="relative rounded-full border-2 hover:border-primary/50 transition-all duration-300"
+              className="relative rounded-md"
               data-testid="button-cart"
               aria-label={cartItemCount > 0 ? `Shopping cart with ${cartItemCount} items` : 'Shopping cart, empty'}
             >
               <ShoppingCart className="w-5 h-5" aria-hidden="true" />
               {cartItemCount > 0 && (
                 <Badge 
-                  className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center p-0 bg-gradient-to-r from-primary to-purple-600 text-primary-foreground text-xs rounded-full animate-pulse shadow-lg"
+                  className="absolute -top-2 -right-2 h-5 w-5 flex items-center justify-center p-0 bg-primary text-primary-foreground text-xs rounded-full"
                   data-testid="badge-cart-count"
                   aria-hidden="true"
-                  style={{ animationDuration: '2s' }}
                 >
                   {cartItemCount}
                 </Badge>

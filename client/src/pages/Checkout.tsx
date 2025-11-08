@@ -64,7 +64,7 @@ export default function Checkout() {
 
     // Simulate order placement
     toast({
-      title: "Order Placed Successfully! 🎉",
+      title: "Order Placed Successfully!",
       description: `Your order of ${formatINR(total.toString())} has been confirmed. Order ID: #TL${Date.now()}`,
     });
 
@@ -75,10 +75,10 @@ export default function Checkout() {
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-background to-muted/20 flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold mb-4">Your cart is empty</h2>
-          <Button onClick={() => setLocation("/")} className="rounded-full">
+          <Button onClick={() => setLocation("/")} className="rounded-md">
             <ArrowLeft className="w-4 h-4 mr-2" />
             Continue Shopping
           </Button>
@@ -88,19 +88,19 @@ export default function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-background to-muted/20">
+    <div className="min-h-screen bg-background">
       <div className="max-w-7xl mx-auto px-6 py-8">
         <Button
           variant="ghost"
           onClick={() => setLocation("/")}
-          className="mb-6 rounded-full"
+          className="mb-6 rounded-md"
           data-testid="button-back"
         >
           <ArrowLeft className="w-4 h-4 mr-2" />
           Back to Shop
         </Button>
 
-        <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-8">
+        <h1 className="text-4xl md:text-5xl font-bold mb-8">
           Checkout
         </h1>
 
@@ -108,10 +108,10 @@ export default function Checkout() {
           {/* Left Column - Forms */}
           <div className="lg:col-span-2 space-y-6">
             {/* Shipping Address */}
-            <Card className="border-2 shadow-lg animate-scale-in">
-              <CardHeader className="bg-gradient-to-r from-primary/5 to-purple-500/5">
-                <CardTitle className="flex items-center gap-2 text-2xl">
-                  <Truck className="w-6 h-6 text-primary" />
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <Truck className="w-5 h-5 text-primary" />
                   Shipping Address
                 </CardTitle>
               </CardHeader>
@@ -214,10 +214,10 @@ export default function Checkout() {
             </Card>
 
             {/* Payment Method */}
-            <Card className="border-2 shadow-lg animate-scale-in" style={{ animationDelay: '0.1s' }}>
-              <CardHeader className="bg-gradient-to-r from-primary/5 to-purple-500/5">
-                <CardTitle className="flex items-center gap-2 text-2xl">
-                  <CreditCard className="w-6 h-6 text-primary" />
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-xl">
+                  <CreditCard className="w-5 h-5 text-primary" />
                   Payment Method
                 </CardTitle>
               </CardHeader>
@@ -226,36 +226,36 @@ export default function Checkout() {
                   <div className="space-y-3">
                     <Label
                       htmlFor="cod"
-                      className="flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer hover:border-primary/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all duration-300"
+                      className="flex items-center gap-4 p-4 rounded-md border cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-muted transition-colors"
                     >
                       <RadioGroupItem value="cod" id="cod" data-testid="radio-cod" />
                       <Building2 className="w-5 h-5 text-primary" />
                       <div className="flex-1">
-                        <p className="font-semibold">Cash on Delivery (COD)</p>
+                        <p className="font-medium">Cash on Delivery (COD)</p>
                         <p className="text-sm text-muted-foreground">Pay when you receive</p>
                       </div>
                     </Label>
 
                     <Label
                       htmlFor="upi"
-                      className="flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer hover:border-primary/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all duration-300"
+                      className="flex items-center gap-4 p-4 rounded-md border cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-muted transition-colors"
                     >
                       <RadioGroupItem value="upi" id="upi" data-testid="radio-upi" />
                       <Smartphone className="w-5 h-5 text-primary" />
                       <div className="flex-1">
-                        <p className="font-semibold">UPI Payment</p>
+                        <p className="font-medium">UPI Payment</p>
                         <p className="text-sm text-muted-foreground">Google Pay, PhonePe, Paytm</p>
                       </div>
                     </Label>
 
                     <Label
                       htmlFor="card"
-                      className="flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer hover:border-primary/50 has-[:checked]:border-primary has-[:checked]:bg-primary/5 transition-all duration-300"
+                      className="flex items-center gap-4 p-4 rounded-md border cursor-pointer has-[:checked]:border-primary has-[:checked]:bg-muted transition-colors"
                     >
                       <RadioGroupItem value="card" id="card" data-testid="radio-card" />
                       <CreditCard className="w-5 h-5 text-primary" />
                       <div className="flex-1">
-                        <p className="font-semibold">Credit / Debit Card</p>
+                        <p className="font-medium">Credit / Debit Card</p>
                         <p className="text-sm text-muted-foreground">Visa, Mastercard, RuPay</p>
                       </div>
                     </Label>
@@ -267,9 +267,9 @@ export default function Checkout() {
 
           {/* Right Column - Order Summary */}
           <div className="lg:col-span-1">
-            <Card className="border-2 shadow-lg sticky top-8 animate-scale-in" style={{ animationDelay: '0.2s' }}>
-              <CardHeader className="bg-gradient-to-r from-primary/5 to-purple-500/5">
-                <CardTitle className="text-2xl">Order Summary</CardTitle>
+            <Card className="sticky top-8">
+              <CardHeader>
+                <CardTitle className="text-xl">Order Summary</CardTitle>
               </CardHeader>
               <CardContent className="pt-6 space-y-4">
                 <div className="space-y-3 max-h-64 overflow-y-auto">
@@ -308,14 +308,14 @@ export default function Checkout() {
                     </span>
                   </div>
                   <Separator />
-                  <div className="flex justify-between text-lg font-bold pt-2">
+                  <div className="flex justify-between text-base font-semibold pt-2">
                     <span>Total</span>
-                    <span className="gradient-text text-2xl">{formatINR(total.toString())}</span>
+                    <span>{formatINR(total.toString())}</span>
                   </div>
                 </div>
 
                 <Button
-                  className="w-full h-12 rounded-full text-base font-semibold bg-gradient-to-r from-primary to-purple-600 hover:from-primary/90 hover:to-purple-600/90 shadow-lg hover:shadow-xl hover:scale-[1.02] transition-all duration-300"
+                  className="w-full h-11 rounded-md"
                   onClick={handlePlaceOrder}
                   data-testid="button-place-order"
                 >
@@ -324,8 +324,8 @@ export default function Checkout() {
                 </Button>
 
                 <div className="text-xs text-center text-muted-foreground space-y-1 pt-2">
-                  <p>🔒 Secure checkout with encryption</p>
-                  <p>💯 100% Purchase Protection</p>
+                  <p>Secure checkout with encryption</p>
+                  <p>100% Purchase Protection</p>
                 </div>
               </CardContent>
             </Card>
