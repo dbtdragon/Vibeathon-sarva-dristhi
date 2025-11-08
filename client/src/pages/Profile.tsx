@@ -1,10 +1,12 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { User as UserIcon, Mail, Calendar, LogOut } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { User as UserIcon, Mail, Calendar, LogOut, Edit, Save, X } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -14,6 +16,13 @@ export default function Profile() {
   const { toast } = useToast();
   const { user: rawUser, isAuthenticated, isLoading } = useAuth();
   const user = rawUser as User | undefined;
+  
+  const [isEditing, setIsEditing] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+  });
 
   // Redirect to home if not authenticated
   useEffect(() => {
@@ -22,6 +31,17 @@ export default function Profile() {
       return;
     }
   }, [isAuthenticated, isLoading]);
+
+  // Update form data when user changes
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        firstName: user.firstName || "",
+        lastName: user.lastName || "",
+        email: user.email || "",
+      });
+    }
+  }, [user]);
 
   const logoutMutation = useMutation({
     mutationFn: async () => {
@@ -39,8 +59,52 @@ export default function Profile() {
     },
   });
 
+  const updateProfileMutation = useMutation({
+    mutationFn: async (data: { firstName: string; lastName: string; email: string }) => {
+      return await apiRequest("PATCH", "/api/auth/user", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
+      toast({
+        title: "Profile Updated",
+        description: "Your profile has been successfully updated.",
+      });
+      setIsEditing(false);
+    },
+    onError: (error: any) => {
+      toast({
+        title: "Update Failed",
+        description: error.message || "Could not update profile",
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleLogout = () => {
     logoutMutation.mutate();
+  };
+
+  const handleSave = () => {
+    if (!formData.email) {
+      toast({
+        title: "Email Required",
+        description: "Email address is required",
+        variant: "destructive",
+      });
+      return;
+    }
+    updateProfileMutation.mutate(formData);
+  };
+
+  const handleCancel = () => {
+    if (user) {
+      setFormData({
+        firstName: user.firstName || "",
+        lastName: user.lastName || "",
+        email: user.email || "",
+      });
+    }
+    setIsEditing(false);
   };
 
   if (isLoading) {
@@ -83,19 +147,55 @@ export default function Profile() {
     <div className="min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-6 py-8">
         <div className="space-y-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between flex-wrap gap-3">
             <h1 className="text-4xl font-bold" data-testid="text-profile-title">
               My Profile
             </h1>
-            <Button
-              variant="outline"
-              onClick={handleLogout}
-              className="rounded-md"
-              data-testid="button-logout"
-            >
-              <LogOut className="w-4 h-4 mr-2" />
-              Logout
-            </Button>
+            <div className="flex gap-2">
+              {isEditing ? (
+                <>
+                  <Button
+                    variant="outline"
+                    onClick={handleCancel}
+                    className="rounded-md"
+                    data-testid="button-cancel"
+                  >
+                    <X className="w-4 h-4 mr-2" />
+                    Cancel
+                  </Button>
+                  <Button
+                    onClick={handleSave}
+                    className="rounded-md"
+                    disabled={updateProfileMutation.isPending}
+                    data-testid="button-save"
+                  >
+                    <Save className="w-4 h-4 mr-2" />
+                    {updateProfileMutation.isPending ? "Saving..." : "Save Changes"}
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button
+                    variant="outline"
+                    onClick={() => setIsEditing(true)}
+                    className="rounded-md"
+                    data-testid="button-edit"
+                  >
+                    <Edit className="w-4 h-4 mr-2" />
+                    Edit Profile
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={handleLogout}
+                    className="rounded-md"
+                    data-testid="button-logout"
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Logout
+                  </Button>
+                </>
+              )}
+            </div>
           </div>
 
           <Card>
@@ -127,29 +227,72 @@ export default function Profile() {
 
               {/* User Details */}
               <div className="grid md:grid-cols-2 gap-6 pt-6 border-t">
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
-                    <UserIcon className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-muted-foreground mb-1">Full Name</p>
-                    <p className="font-medium" data-testid="text-full-name">
-                      {fullName}
-                    </p>
-                  </div>
-                </div>
+                {isEditing ? (
+                  <>
+                    <div className="space-y-2">
+                      <Label htmlFor="firstName">First Name</Label>
+                      <Input
+                        id="firstName"
+                        type="text"
+                        value={formData.firstName}
+                        onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
+                        placeholder="Enter first name"
+                        data-testid="input-first-name"
+                      />
+                    </div>
 
-                <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
-                    <Mail className="w-5 h-5 text-primary" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm text-muted-foreground mb-1">Email Address</p>
-                    <p className="font-medium break-all" data-testid="text-user-email">
-                      {user.email || 'Not provided'}
-                    </p>
-                  </div>
-                </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="lastName">Last Name</Label>
+                      <Input
+                        id="lastName"
+                        type="text"
+                        value={formData.lastName}
+                        onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
+                        placeholder="Enter last name"
+                        data-testid="input-last-name"
+                      />
+                    </div>
+
+                    <div className="space-y-2 md:col-span-2">
+                      <Label htmlFor="email">Email Address</Label>
+                      <Input
+                        id="email"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="Enter email address"
+                        required
+                        data-testid="input-email"
+                      />
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
+                        <UserIcon className="w-5 h-5 text-primary" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm text-muted-foreground mb-1">Full Name</p>
+                        <p className="font-medium" data-testid="text-full-name">
+                          {fullName}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center flex-shrink-0">
+                        <Mail className="w-5 h-5 text-primary" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm text-muted-foreground mb-1">Email Address</p>
+                        <p className="font-medium break-all" data-testid="text-user-email">
+                          {user.email || 'Not provided'}
+                        </p>
+                      </div>
+                    </div>
+                  </>
+                )}
 
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-md bg-muted flex items-center justify-center flex-shrink-0">

@@ -111,6 +111,44 @@ export function createSimpleAuthRouter(storage: IStorage) {
     }
   });
 
+  router.patch("/user", async (req: Request, res: Response) => {
+    try {
+      if (!req.session.userId) {
+        return res.status(401).json({ message: "Not authenticated" });
+      }
+
+      const { firstName, lastName, email } = req.body;
+
+      const currentUser = await storage.getUser(req.session.userId);
+      if (!currentUser) {
+        return res.status(401).json({ message: "User not found" });
+      }
+
+      // If email is being changed, check if it's already taken
+      if (email && email !== currentUser.email) {
+        const existingUser = await storage.getUserByEmail(email);
+        if (existingUser) {
+          return res.status(400).json({ message: "Email already in use" });
+        }
+      }
+
+      const updatedUser = await storage.upsertUser({
+        id: req.session.userId,
+        email: email || currentUser.email,
+        password: currentUser.password,
+        firstName: firstName !== undefined ? firstName : currentUser.firstName,
+        lastName: lastName !== undefined ? lastName : currentUser.lastName,
+        profileImageUrl: currentUser.profileImageUrl,
+      });
+
+      const { password: _, ...userWithoutPassword } = updatedUser;
+      res.json({ user: userWithoutPassword });
+    } catch (error) {
+      console.error("Update user error:", error);
+      res.status(500).json({ message: "Failed to update profile" });
+    }
+  });
+
   return router;
 }
 
