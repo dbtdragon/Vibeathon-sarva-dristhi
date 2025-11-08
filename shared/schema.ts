@@ -167,6 +167,52 @@ export const insertSellerApplicationSchema = createInsertSchema(sellerApplicatio
   id: true,
 });
 
+export const sellerApplicationFormSchema = z.object({
+  businessName: z.string().min(2, "Business name is required"),
+  legalEntityType: z.string().min(1, "Please select legal entity type"),
+  businessType: z.string().min(1, "Please select business type"),
+  gstNumber: z.string().optional(),
+  gstStatus: z.string().min(1, "Please select GST status"),
+  panNumber: z.string().optional(),
+  yearsInOperation: z.string().min(1, "Please select years in operation"),
+  annualTurnover: z.string().min(1, "Please select annual turnover"),
+  employeeCount: z.string().min(1, "Please select employee count"),
+  brandAuthorization: z.string().min(1, "Please select brand authorization status"),
+  authorizedBrands: z.string().optional(),
+  
+  contactName: z.string().min(2, "Contact name is required"),
+  contactRole: z.string().min(1, "Please select contact role"),
+  email: z.string().email("Please enter a valid email"),
+  phone: z.string().min(10, "Please enter a valid phone number"),
+  addressLine1: z.string().min(5, "Address is required"),
+  addressLine2: z.string().optional(),
+  city: z.string().min(2, "City is required"),
+  state: z.string().min(1, "Please select state"),
+  pincode: z.string().regex(/^\d{6}$/, "Please enter a valid 6-digit PIN code"),
+  websiteUrl: z.string().url("Please enter a valid URL").optional().or(z.literal("")),
+  
+  laptopSpecialization: z.string().min(1, "Please select laptop specialization"),
+  monthlyVolume: z.string().min(1, "Please select monthly volume"),
+  fulfillmentModel: z.string().min(1, "Please select fulfillment model"),
+  averageDeliveryTime: z.string().min(1, "Please select average delivery time"),
+  returnPolicy: z.string().min(10, "Please describe your return policy"),
+  
+  bankAccountNumber: z.string().min(8, "Please enter bank account number"),
+  bankName: z.string().min(2, "Bank name is required"),
+  ifscCode: z.string().regex(/^[A-Z]{4}0[A-Z0-9]{6}$/, "Please enter a valid IFSC code"),
+  accountHolderName: z.string().min(2, "Account holder name is required"),
+  accountType: z.string().min(1, "Please select account type"),
+  upiId: z.string().optional(),
+  
+  previousMarketplaceExperience: z.string().min(1, "Please select your experience"),
+  marketplacesUsed: z.string().optional(),
+  businessDescription: z.string().min(20, "Please provide a detailed business description"),
+  competitiveAdvantage: z.string().min(10, "Please describe your competitive advantage"),
+  
+  agreeToTerms: z.boolean().refine(val => val === true, "You must agree to the terms"),
+  agreeToDataProcessing: z.boolean().refine(val => val === true, "You must agree to data processing"),
+});
+
 // Type exports
 export type UpsertUser = z.infer<typeof upsertUserSchema>;
 export type User = typeof users.$inferSelect;
@@ -174,3 +220,4 @@ export type InsertProduct = z.infer<typeof insertProductSchema>;
 export type Product = typeof products.$inferSelect;
 export type InsertSellerApplication = z.infer<typeof insertSellerApplicationSchema>;
 export type SellerApplication = typeof sellerApplications.$inferSelect;
+export type SellerApplicationForm = z.infer<typeof sellerApplicationFormSchema>;
