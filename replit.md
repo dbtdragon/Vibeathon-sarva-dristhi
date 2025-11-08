@@ -249,18 +249,22 @@ Preferred communication style: Simple, everyday language.
   - Non-destructive class management preserves existing component styles
   
 - **AI-Powered Text Explanations**
-  - OpenAI GPT-5 integration for context-aware text explanations
+  - **Google Gemini AI** (gemini-2.5-flash) integration for context-aware text explanations
   - POST `/api/explain` endpoint accepts text and context
   - After long-press beep, AI generates one-sentence explanation
   - Explanation automatically spoken via Web Speech API
   - Context extraction includes: element type, location (navigation/card), surrounding content
   - Error handling with toast notifications for API failures
   - Works independently of screen reader toggle (forced speech synthesis)
+  - **Free tier API** with no quota issues
   
 - **Technical Implementation**
-  - `server/aiExplain.ts` - OpenAI GPT-5 API integration with context-aware prompts
+  - `server/aiExplain.ts` - Google Gemini AI integration with context-aware prompts
+  - Uses `@google/genai` SDK with Gemini 2.5 Flash model
+  - Response handling: `result.text` property with fallback to candidates array
   - `client/src/components/ScreenReader.tsx` - React Context for speech synthesis
   - `client/src/components/LongPressDetector.tsx` - Long-press detection and AI integration
   - `client/src/lib/beep.ts` - Web Audio API beep sound generation
   - Express middleware with JSON body parsing for API requests
   - Graceful error handling for quota limits and network failures
+  - Real AI-generated explanations verified via testing

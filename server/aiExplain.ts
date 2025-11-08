@@ -13,7 +13,7 @@ export async function explainText(text: string, context?: string): Promise<strin
       ? `Explain the following text in one simple sentence, considering its context: "${context}"\n\nText to explain: "${text}"`
       : `Explain the following text in one simple sentence: "${text}"`;
 
-    const response = await ai.models.generateContent({
+    const result = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       config: {
         systemInstruction: systemPrompt,
@@ -21,8 +21,8 @@ export async function explainText(text: string, context?: string): Promise<strin
       contents: userPrompt,
     });
 
-    const explanation = response.text || 
-      response.candidates?.[0]?.content?.parts?.map((part: any) => part.text ?? "").join("") ||
+    const explanation = result.text || 
+      (result as any).candidates?.[0]?.content?.parts?.map((part: any) => part.text ?? "").join("") ||
       "Unable to generate explanation.";
     
     return explanation.trim();
