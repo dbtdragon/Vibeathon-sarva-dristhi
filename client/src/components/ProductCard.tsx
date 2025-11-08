@@ -55,19 +55,6 @@ export default function ProductCard({
             NEW
           </Badge>
         )}
-        <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
-          <Button
-            variant="secondary"
-            size="sm"
-            onClick={() => onViewDetails(id)}
-            className="rounded-md"
-            data-testid={`button-quick-view-${id}`}
-            aria-label={`Quick view ${brand} ${name}`}
-          >
-            <Eye className="w-4 h-4 mr-2" aria-hidden="true" />
-            Quick View
-          </Button>
-        </div>
       </div>
       
       <CardContent className="p-5 space-y-3">
