@@ -21,16 +21,20 @@ export default function Header({
   searchSuggestions = []
 }: HeaderProps) {
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b shadow-sm">
+    <header 
+      className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b shadow-sm"
+      role="banner"
+      aria-label="Main site header"
+    >
       <div className="max-w-[1400px] mx-auto px-6 py-4">
         <div className="flex items-center gap-8 flex-wrap">
           <div className="flex items-center gap-3">
-            <div className="bg-primary p-2 rounded-xl">
+            <div className="bg-primary p-2 rounded-xl" aria-hidden="true">
               <Laptop className="w-6 h-6 text-primary-foreground" />
             </div>
-            <span className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent" data-testid="text-logo">
+            <h1 className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent" data-testid="text-logo">
               TechLaptop
-            </span>
+            </h1>
           </div>
 
           <SearchBar 
@@ -38,20 +42,22 @@ export default function Header({
             suggestions={searchSuggestions}
           />
 
-          <div className="flex items-center gap-3">
+          <nav className="flex items-center gap-3" role="navigation" aria-label="User actions">
             <Button
               variant="ghost"
               size="icon"
               onClick={onLoginClick}
               data-testid="button-login"
               className="rounded-full"
+              aria-label="Login to your account"
             >
-              <User className="w-5 h-5" />
+              <User className="w-5 h-5" aria-hidden="true" />
             </Button>
             <Button
               onClick={onRegisterClick}
               data-testid="button-register"
               className="rounded-full px-6"
+              aria-label="Sign up for new account"
             >
               Sign Up
             </Button>
@@ -60,6 +66,7 @@ export default function Header({
               onClick={onSellerClick}
               data-testid="button-become-seller"
               className="rounded-full px-6 border-2"
+              aria-label="Become a seller on TechLaptop"
             >
               Sell
             </Button>
@@ -68,18 +75,20 @@ export default function Header({
               variant="outline"
               className="relative rounded-full border-2"
               data-testid="button-cart"
+              aria-label={cartItemCount > 0 ? `Shopping cart with ${cartItemCount} items` : 'Shopping cart, empty'}
             >
-              <ShoppingCart className="w-5 h-5" />
+              <ShoppingCart className="w-5 h-5" aria-hidden="true" />
               {cartItemCount > 0 && (
                 <Badge 
                   className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center p-0 bg-primary text-primary-foreground text-xs rounded-full"
                   data-testid="badge-cart-count"
+                  aria-hidden="true"
                 >
                   {cartItemCount}
                 </Badge>
               )}
             </Button>
-          </div>
+          </nav>
         </div>
       </div>
     </header>

@@ -16,7 +16,11 @@ const filters = [
 
 export default function FilterBar({ activeFilter, onFilterChange }: FilterBarProps) {
   return (
-    <div className="flex gap-3 flex-wrap justify-center">
+    <nav 
+      className="flex gap-3 flex-wrap justify-center"
+      role="navigation"
+      aria-label="Product category filters"
+    >
       {filters.map((filter) => {
         const Icon = filter.icon;
         const isActive = activeFilter === filter.id;
@@ -28,12 +32,14 @@ export default function FilterBar({ activeFilter, onFilterChange }: FilterBarPro
             className="rounded-full px-6 h-11 border-2 transition-all"
             onClick={() => onFilterChange(filter.id)}
             data-testid={`button-filter-${filter.id}`}
+            aria-pressed={isActive}
+            aria-label={`Filter by ${filter.label}${isActive ? ', currently selected' : ''}`}
           >
-            <Icon className="w-4 h-4 mr-2" />
+            <Icon className="w-4 h-4 mr-2" aria-hidden="true" />
             {filter.label}
           </Button>
         );
       })}
-    </div>
+    </nav>
   );
 }

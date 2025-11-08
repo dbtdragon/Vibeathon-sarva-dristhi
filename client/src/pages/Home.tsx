@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import FilterBar from "@/components/FilterBar";
 import ProductGrid from "@/components/ProductGrid";
 import AuthModal from "@/components/AuthModal";
 import SellerModal from "@/components/SellerModal";
+import ScreenReaderAnnouncement from "@/components/ScreenReaderAnnouncement";
 import { useToast } from "@/hooks/use-toast";
 import { formatINR } from "@shared/currency";
 import gamingImage from '@assets/generated_images/Gaming_laptop_product_shot_e2299e0f.png';
@@ -142,6 +143,7 @@ export default function Home() {
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [sellerModalOpen, setSellerModalOpen] = useState(false);
   const [cartItems, setCartItems] = useState<string[]>([]);
+  const [announcement, setAnnouncement] = useState("");
   const { toast } = useToast();
 
   const openAuthModal = (mode: 'login' | 'register') => {
@@ -196,8 +198,23 @@ export default function Home() {
     return matchesFilter && matchesSearch;
   });
 
+  useEffect(() => {
+    const filterLabel = activeFilter === 'all' ? 'All Laptops' : 
+      activeFilter.charAt(0).toUpperCase() + activeFilter.slice(1);
+    setAnnouncement(`Showing ${filteredProducts.length} ${filterLabel} products${searchQuery ? ` matching "${searchQuery}"` : ''}`);
+  }, [filteredProducts.length, activeFilter, searchQuery]);
+
   return (
     <div className="min-h-screen bg-background">
+      <a 
+        href="#main-content" 
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
+      >
+        Skip to main content
+      </a>
+      
+      <ScreenReaderAnnouncement message={announcement} />
+      
       <Header
         onLoginClick={() => openAuthModal('login')}
         onRegisterClick={() => openAuthModal('register')}
@@ -207,13 +224,13 @@ export default function Home() {
         searchSuggestions={searchSuggestions}
       />
 
-      <main className="pt-28 px-6 pb-16">
+      <main id="main-content" className="pt-28 px-6 pb-16" role="main">
         <div className="max-w-[1400px] mx-auto space-y-16">
           <Hero />
           
-          <div className="space-y-8">
+          <section className="space-y-8" aria-labelledby="products-heading">
             <div className="text-center space-y-3">
-              <h2 className="text-4xl font-bold">Browse Our Collection</h2>
+              <h2 id="products-heading" className="text-4xl font-bold">Browse Our Collection</h2>
               <p className="text-muted-foreground text-lg">Find the perfect laptop for your needs</p>
             </div>
             
@@ -221,20 +238,32 @@ export default function Home() {
               activeFilter={activeFilter}
               onFilterChange={setActiveFilter}
             />
-          </div>
+          </section>
 
-          <ProductGrid
-            products={filteredProducts}
-            onAddToCart={handleAddToCart}
-            onViewDetails={handleViewDetails}
-          />
+          <section aria-label="Product listing" aria-live="polite" aria-atomic="false">
+            <ProductGrid
+              products={filteredProducts}
+              onAddToCart={handleAddToCart}
+              onViewDetails={handleViewDetails}
+            />
+            {filteredProducts.length === 0 && (
+              <div className="text-center py-16">
+                <p className="text-2xl font-semibold text-muted-foreground" role="alert">
+                  No products found matching your criteria
+                </p>
+                <p className="text-muted-foreground mt-2">
+                  Try adjusting your filters or search query
+                </p>
+              </div>
+            )}
+          </section>
         </div>
       </main>
 
-      <footer className="bg-muted/30 border-t py-12 mt-20">
+      <footer className="bg-muted/30 border-t py-12 mt-20" role="contentinfo" aria-label="Site footer">
         <div className="max-w-[1400px] mx-auto text-center space-y-4 px-6">
           <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="bg-primary p-2 rounded-xl">
+            <div className="bg-primary p-2 rounded-xl" aria-hidden="true">
               <svg className="w-6 h-6 text-primary-foreground" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
               </svg>
