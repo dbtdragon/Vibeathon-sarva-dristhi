@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { CartProvider } from "@/contexts/CartContext";
 import { ScreenReader } from "@/components/ScreenReader";
+import { LongPressDetector } from "@/components/LongPressDetector";
 import Home from "@/pages/Home";
 import Checkout from "@/pages/Checkout";
 import Profile from "@/pages/Profile";
@@ -29,8 +30,10 @@ function App() {
       <TooltipProvider>
         <CartProvider>
           <ScreenReader>
-            <Toaster />
-            <Router />
+            <LongPressDetector>
+              <Toaster />
+              <Router />
+            </LongPressDetector>
           </ScreenReader>
         </CartProvider>
       </TooltipProvider>
