@@ -146,9 +146,6 @@ export default function Landing() {
 
           {/* Hackathon Info */}
           <div className="pt-20 space-y-3">
-            <p className="text-lg text-slate-600 font-medium">
-              Built for Accessibility Hackathon 2025
-            </p>
             <p className="text-base text-slate-500">
               An AI screen reader for the entire web. Demo showcases an accessible e-commerce experience.
             </p>
