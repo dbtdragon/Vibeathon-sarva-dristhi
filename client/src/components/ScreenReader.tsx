@@ -98,8 +98,7 @@ export function ScreenReader({ children }: ScreenReaderProps) {
       }
       // For images
       else if (target.tagName === 'IMG') {
-        const img = target as HTMLImageElement;
-        textToRead = img.alt || img.title || 'Image';
+        textToRead = 'Image';
       }
       // For headings and text elements
       else if (['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'P', 'SPAN', 'DIV', 'LABEL', 'LI'].includes(target.tagName)) {
