@@ -1,7 +1,7 @@
 import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image, MousePointer, Hand, Keyboard, Clock, Chrome, Zap, Globe, ToggleRight } from "lucide-react";
+import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image, MousePointer, Hand, Keyboard, Clock, Chrome, Zap, Globe, ToggleRight, Palette } from "lucide-react";
 import heroImage from "@assets/hackathon2_1762634094830.jpg";
 
 export default function Landing() {
@@ -94,7 +94,7 @@ export default function Landing() {
           </div>
 
           {/* Additional Features */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 pt-6 max-w-6xl mx-auto">
             <Card className="p-10 rounded-xl border border-slate-200 hover:border-emerald-400 hover:shadow-xl transition-all duration-200 bg-white/80 backdrop-blur-sm" data-testid="card-feature-keyboard">
               <div className="flex flex-col items-center space-y-5">
                 <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl p-5 shadow-lg">
@@ -103,6 +103,18 @@ export default function Landing() {
                 <h3 className="text-2xl font-bold text-slate-900">Keyboard Reader</h3>
                 <p className="text-slate-600 text-center leading-relaxed">
                   Every keystroke announced. Perfect for learning and accessibility.
+                </p>
+              </div>
+            </Card>
+
+            <Card className="p-10 rounded-xl border border-slate-200 hover:border-emerald-400 hover:shadow-xl transition-all duration-200 bg-white/80 backdrop-blur-sm" data-testid="card-feature-colorblind-test">
+              <div className="flex flex-col items-center space-y-5">
+                <div className="bg-gradient-to-br from-amber-500 to-yellow-600 rounded-2xl p-5 shadow-lg">
+                  <Palette className="w-10 h-10 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900">Color Blind Test</h3>
+                <p className="text-slate-600 text-center leading-relaxed">
+                  Take a quick test to automatically select the best theme for your vision.
                 </p>
               </div>
             </Card>
