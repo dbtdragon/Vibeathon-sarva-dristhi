@@ -35,18 +35,16 @@ export default function Landing() {
             <div className="flex items-center gap-4 pt-6">
               <Button
                 onClick={() => setLocation("/shop")}
-                size="lg"
-                className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-6 text-base font-medium rounded-lg shadow-sm hover:shadow-lg transition-all duration-200"
+                className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 text-base font-medium rounded-lg shadow-sm hover:shadow-lg transition-all duration-200"
                 data-testid="button-demo-main"
               >
                 Launch Demo
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
               <Button
                 variant="outline"
-                size="lg"
                 onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-8 py-6 text-base font-medium rounded-lg border-2 hover:bg-gray-50 transition-colors duration-200"
+                className="px-6 py-3 text-base font-medium rounded-lg border-2 hover:bg-gray-50 transition-colors duration-200"
                 data-testid="button-learn-more"
               >
                 Learn More
@@ -69,12 +67,11 @@ export default function Landing() {
               <div className="absolute inset-0 flex items-center justify-center z-20">
                 <Button
                   onClick={() => setLocation("/shop")}
-                  size="lg"
-                  className="bg-white hover:bg-gray-50 text-gray-900 px-12 py-7 text-lg font-semibold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 backdrop-blur-sm"
+                  className="bg-white hover:bg-gray-50 text-gray-900 px-8 py-4 text-base font-semibold rounded-lg shadow-2xl hover:shadow-3xl transition-all duration-300 backdrop-blur-sm"
                   data-testid="button-demo"
                 >
                   Launch Demo
-                  <ArrowRight className="ml-2 w-5 h-5" />
+                  <ArrowRight className="ml-2 w-4 h-4" />
                 </Button>
               </div>
             </div>
@@ -195,12 +192,11 @@ export default function Landing() {
             <div className="pt-8">
               <Button
                 onClick={() => setLocation("/shop")}
-                size="lg"
-                className="bg-gray-900 hover:bg-gray-800 text-white px-12 py-7 text-lg font-medium rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
+                className="bg-gray-900 hover:bg-gray-800 text-white px-6 py-3 text-base font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-200"
                 data-testid="button-demo-bottom"
               >
                 Try the Demo
-                <ArrowRight className="ml-2 w-5 h-5" />
+                <ArrowRight className="ml-2 w-4 h-4" />
               </Button>
             </div>
           </div>
