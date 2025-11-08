@@ -1,6 +1,4 @@
 import { useLocation } from "wouter";
-import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
 import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image } from "lucide-react";
 import heroImage from "@assets/hackathon2_1762634094830.jpg";
 
@@ -8,156 +6,249 @@ export default function Landing() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-blue-50">
+    <div style={{ minHeight: '100vh', backgroundColor: 'var(--bg-primary)' }}>
       {/* Hero Section */}
-      <div className="relative min-h-screen flex items-center justify-center px-4 py-20">
-        <div className="max-w-6xl w-full text-center space-y-12">
+      <div style={{ 
+        position: 'relative', 
+        minHeight: '100vh', 
+        display: 'flex', 
+        alignItems: 'center', 
+        justifyContent: 'center',
+        padding: '80px 16px'
+      }}>
+        <div style={{ maxWidth: '1200px', width: '100%', textAlign: 'center' }}>
           {/* Main Heading */}
-          <div className="space-y-6">
-            <h1 className="text-7xl font-bold text-gray-900 tracking-tight" data-testid="text-hero-title">
+          <div style={{ marginBottom: '48px' }}>
+            <h1 
+              style={{ 
+                fontSize: '4rem', 
+                fontWeight: 'bold', 
+                color: 'var(--text-primary)',
+                marginBottom: '24px',
+                letterSpacing: '-0.02em'
+              }} 
+              data-testid="text-hero-title"
+            >
               Sarva Drishti
             </h1>
-            <p className="text-3xl font-semibold text-blue-600" data-testid="text-hero-subtitle">
+            <p 
+              style={{ 
+                fontSize: '1.875rem', 
+                fontWeight: '600', 
+                color: 'var(--brand-primary)',
+                marginBottom: '16px'
+              }} 
+              data-testid="text-hero-subtitle"
+            >
               AI-Powered Screen Reader for the Visually Impaired
             </p>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed" data-testid="text-hero-description">
+            <p 
+              style={{ 
+                fontSize: '1.125rem', 
+                color: 'var(--text-secondary)',
+                maxWidth: '800px',
+                margin: '0 auto',
+                lineHeight: '1.75'
+              }} 
+              data-testid="text-hero-description"
+            >
               Sarva Drishti empowers visually impaired individuals to navigate the entire web with confidence. Like a trusted service companion, it provides intelligent voice guidance, AI image descriptions, and contextual explanations on any website you visit. One screen reader. Every website. True digital independence.
             </p>
           </div>
 
           {/* Hero Image with Overlay Button */}
-          <div className="relative max-w-4xl mx-auto">
+          <div style={{ position: 'relative', maxWidth: '900px', margin: '0 auto 48px' }}>
             <img 
               src={heroImage} 
               alt="AI and human reaching out in partnership, representing collaboration between technology and humanity" 
-              className="rounded-3xl shadow-2xl w-full"
+              style={{ 
+                borderRadius: '16px', 
+                width: '100%',
+                boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.12)',
+              }}
               data-testid="img-hero"
             />
             {/* Demo Button Overlay */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <Button
+            <div style={{ 
+              position: 'absolute', 
+              inset: '0', 
+              display: 'flex', 
+              alignItems: 'center', 
+              justifyContent: 'center' 
+            }}>
+              <button
                 onClick={() => setLocation("/shop")}
-                size="lg"
-                className="text-lg px-10 py-6 rounded-xl bg-blue-600/70 hover:bg-blue-700/80 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 backdrop-blur-md"
+                className="my-btn glass-effect"
+                style={{ 
+                  fontSize: '1.125rem',
+                  padding: '16px 40px',
+                }}
                 data-testid="button-demo"
               >
                 Launch Demo
-              </Button>
+              </button>
             </div>
           </div>
 
           {/* Features Section Header */}
-          <div className="pt-20">
-            <h2 className="text-5xl font-bold text-gray-900 mb-4" data-testid="text-features-header">
+          <div style={{ marginTop: '80px', marginBottom: '48px' }}>
+            <h2 
+              style={{ 
+                fontSize: '3rem', 
+                fontWeight: 'bold', 
+                color: 'var(--text-primary)',
+                marginBottom: '16px'
+              }} 
+              data-testid="text-features-header"
+            >
               Exciting Features
             </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
+            <div style={{ 
+              width: '128px', 
+              height: '4px', 
+              background: 'var(--brand-primary)',
+              margin: '0 auto',
+              borderRadius: '2px'
+            }}></div>
           </div>
 
           {/* Features Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12">
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-screen-reader">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-blue-100 rounded-full p-6">
-                  <Volume2 className="w-12 h-12 text-blue-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Screen Reader</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  Hover to hear text spoken aloud. Navigate seamlessly with audio feedback.
-                </p>
-              </div>
-            </Card>
+          <div style={{ 
+            display: 'grid', 
+            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gap: '24px',
+            marginBottom: '24px'
+          }}>
+            <FeatureCard
+              icon={<Volume2 size={48} color="var(--brand-primary)" />}
+              title="Screen Reader"
+              description="Hover to hear text spoken aloud. Navigate seamlessly with audio feedback."
+              testId="card-feature-screen-reader"
+            />
 
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-ai-image">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-indigo-100 rounded-full p-6">
-                  <Image className="w-12 h-12 text-indigo-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">AI Image Descriptions</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  Long-press images for AI-powered visual descriptions using Gemini Vision.
-                </p>
-              </div>
-            </Card>
+            <FeatureCard
+              icon={<Image size={48} color="var(--brand-primary)" />}
+              title="AI Image Descriptions"
+              description="Long-press images for AI-powered visual descriptions using Gemini Vision."
+              testId="card-feature-ai-image"
+            />
 
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-ai-text">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-green-100 rounded-full p-6">
-                  <Sparkles className="w-12 h-12 text-green-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">AI Text Explanations</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  Long-press any text for AI-powered context and detailed explanations.
-                </p>
-              </div>
-            </Card>
-          </div>
+            <FeatureCard
+              icon={<Sparkles size={48} color="var(--brand-primary)" />}
+              title="AI Text Explanations"
+              description="Long-press any text for AI-powered context and detailed explanations."
+              testId="card-feature-ai-text"
+            />
 
-          {/* Additional Features */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8">
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-keyboard">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-orange-100 rounded-full p-6">
-                  <Mic className="w-12 h-12 text-orange-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Keyboard Reader</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  Every keystroke announced. Perfect for learning and accessibility.
-                </p>
-              </div>
-            </Card>
+            <FeatureCard
+              icon={<Mic size={48} color="var(--brand-primary)" />}
+              title="Keyboard Reader"
+              description="Every keystroke announced. Perfect for learning and accessibility."
+              testId="card-feature-keyboard"
+            />
 
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-contrast">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-purple-100 rounded-full p-6">
-                  <Eye className="w-12 h-12 text-purple-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">High Contrast</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  WCAG 2.1 Level AA compliant. Color-blind friendly design.
-                </p>
-              </div>
-            </Card>
+            <FeatureCard
+              icon={<Eye size={48} color="var(--brand-primary)" />}
+              title="High Contrast"
+              description="WCAG 2.1 Level AA compliant. Color-blind friendly design."
+              testId="card-feature-contrast"
+            />
 
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-shop">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-pink-100 rounded-full p-6">
-                  <ShoppingCart className="w-12 h-12 text-pink-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Works Everywhere</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  Universal screen reader for any website. Demo includes a full e-commerce experience.
-                </p>
-              </div>
-            </Card>
+            <FeatureCard
+              icon={<ShoppingCart size={48} color="var(--brand-primary)" />}
+              title="Works Everywhere"
+              description="Universal screen reader for any website. Demo includes a full e-commerce experience."
+              testId="card-feature-shop"
+            />
 
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-accessible">
-              <div className="flex flex-col items-center space-y-4">
-                <div className="bg-teal-100 rounded-full p-6">
-                  <Accessibility className="w-12 h-12 text-teal-600" />
-                </div>
-                <h3 className="text-2xl font-bold text-gray-900">Fully Accessible</h3>
-                <p className="text-gray-600 text-center leading-relaxed">
-                  Built from the ground up with accessibility as the core principle.
-                </p>
-              </div>
-            </Card>
+            <FeatureCard
+              icon={<Accessibility size={48} color="var(--brand-primary)" />}
+              title="Fully Accessible"
+              description="Built from the ground up with accessibility as the core principle."
+              testId="card-feature-accessible"
+            />
           </div>
 
           {/* Hackathon Info */}
-          <div className="pt-16 space-y-4">
-            <p className="text-lg text-gray-500 italic">
+          <div style={{ marginTop: '64px' }}>
+            <p style={{ fontSize: '1.125rem', color: 'var(--text-muted)', fontStyle: 'italic', marginBottom: '16px' }}>
               Built for Accessibility Hackathon 2025
             </p>
-            <p className="text-base text-gray-400">
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '8px' }}>
               An AI screen reader for the entire web. Demo showcases an accessible e-commerce experience.
             </p>
-            <p className="text-base text-gray-400">
+            <p style={{ fontSize: '0.9rem', color: 'var(--text-muted)' }}>
               Powered by Google Gemini AI, Web Speech API, and modern web technologies
             </p>
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+function FeatureCard({ 
+  icon, 
+  title, 
+  description, 
+  testId 
+}: { 
+  icon: React.ReactNode; 
+  title: string; 
+  description: string; 
+  testId: string;
+}) {
+  return (
+    <div 
+      style={{
+        backgroundColor: 'var(--bg-secondary)',
+        padding: '32px',
+        borderRadius: '12px',
+        border: '1px solid var(--border-light)',
+        boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.05)',
+        transition: 'all 0.3s ease',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: '16px'
+      }}
+      data-testid={testId}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.boxShadow = '0 10px 15px -3px rgba(0, 0, 0, 0.08)';
+        e.currentTarget.style.transform = 'translateY(-4px)';
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.05)';
+        e.currentTarget.style.transform = 'translateY(0)';
+      }}
+    >
+      <div style={{
+        backgroundColor: 'var(--bg-tertiary)',
+        borderRadius: '50%',
+        padding: '24px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center'
+      }}>
+        {icon}
+      </div>
+      <h3 style={{ 
+        fontSize: '1.5rem', 
+        fontWeight: 'bold', 
+        color: 'var(--text-primary)',
+        margin: 0
+      }}>
+        {title}
+      </h3>
+      <p style={{ 
+        color: 'var(--text-secondary)',
+        textAlign: 'center',
+        lineHeight: '1.6',
+        margin: 0,
+        fontSize: '0.9rem'
+      }}>
+        {description}
+      </p>
     </div>
   );
 }

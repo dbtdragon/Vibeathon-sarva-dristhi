@@ -1,0 +1,165 @@
+# Design System & Style Guide
+
+This document outlines the design system for our web components. The aesthetic is minimalist, clean, and modern, prioritizing clarity and subtle user feedback.
+
+## The Golden Rule: Strictly Use Defined Variables
+
+This is the most important rule. All styling for new components must be derived exclusively from the CSS variables (Design Tokens) defined in this guide. Do not introduce new hex codes, rgb() values, or static values for colors, shadows, spacing, or radii. Every style choice must reference a provided variable (e.g., background-color: var(--bg-primary);). This ensures global consistency and maintainability.
+
+## 1. Core Principles (Design Tokens)
+
+These are the only values you should use for styling.
+
+### Color Palette
+
+*Backgrounds:*
+
+--bg-primary: #ffffff (Main background)
+
+--bg-secondary: #f8f9fa (For inputs, cards)
+
+--bg-tertiary: #f1f3f5 (For subtle hover states)
+
+--bg-glass: rgba(255, 255, 255, 0.85) (For frosted glass effects on floating elements)
+
+*Text:*
+
+--text-primary: #111827 (Headings, primary content)
+
+--text-secondary: #4b5563 (Labels, secondary content)
+
+--text-muted: #6b7280 (Placeholders, muted text)
+
+*Borders:*
+
+--border-light: #d1d5db (Default borders)
+
+--border-medium: #ced4da (Emphasized borders)
+
+*Brand & Interaction:*
+
+--brand-primary: #20857e (Primary action color)
+
+--brand-primary-hover: #196c66 (Hover for brand actions)
+
+--brand-primary-focus-ring: rgba(32, 133, 126, 0.3) (Focus glow for brand elements)
+
+--interactive-hover: #4b5563 (Hover color for non-brand elements)
+
+--interactive-hover-light: rgba(75, 85, 99, 0.1) (Background for item hovers)
+
+--danger-color: #dc2626 (For delete actions)
+
+*Shadows:*
+
+--shadow-light: rgba(0, 0, 0, 0.05) (For subtle depth, e.g., on inputs)
+
+--shadow-medium: rgba(0, 0, 0, 0.08) (For elevated components like cards)
+
+--shadow-heavy: rgba(0, 0, 0, 0.12) (For modals and significant elevation on hover)
+
+### Typography
+
+*Font Family:* Use font-family: inherit; to maintain the site's base font.
+
+*Font Weights:* Use 500 for titles/labels and 400 for body text.
+
+*Font Sizes:*
+
+- Header/Title: 1.125rem
+- Body/Input: 0.9rem
+- Label/Sub-text: 0.875rem
+- Small Text: 0.8125rem
+
+### Spacing, Layout, Borders, & Radius
+
+*Spacing:* All padding, margins, and gaps must use a 4px-based scale (e.g., 8px, 12px, 16px, 24px).
+
+*Layout:* Use flexbox for component layouts.
+
+*Borders:* The standard border is 1px solid var(--border-light).
+
+*Radius:*
+
+- Small: 8px (Badges, context menus)
+- Medium: 12px (Inputs, cards)
+- Large: 16px (Modals, main containers)
+
+### Glass Effects
+
+For floating or overlay components, use the frosted glass effect:
+
+- Background: var(--bg-glass)
+- Backdrop filter: backdrop-filter: blur(20px)
+- This creates depth and allows subtle background visibility
+
+## 2. Component Blueprints
+
+Construct new components by assembling the design tokens according to these blueprints.
+
+### Buttons
+
+All buttons must use the .my-btn class as a base.
+
+**Primary Button (.my-btn):**
+
+- Background: var(--brand-primary)
+- Text Color: var(--bg-primary)
+- Hover: Use var(--brand-primary-hover) for the background.
+- Focus: Use var(--brand-primary-focus-ring) for the box-shadow.
+
+**Secondary Button (.my-btn.secondary):**
+
+- Background: var(--bg-primary)
+- Text Color: var(--text-primary)
+- Border: 1px solid var(--border-medium)
+- Hover: Set border and text color to var(--brand-primary).
+
+### Modals & Pop-ups
+
+*Container:*
+
+- Background: var(--bg-primary)
+- Padding: 24px
+- Radius: 16px
+- Border: 1px solid var(--border-light)
+- Shadow: var(--shadow-heavy)
+
+*Header:*
+
+- Text Color: var(--text-primary)
+
+*Footer:*
+
+- Contains action buttons (.my-btn) with a gap of 12px.
+
+### Floating Components
+
+For components that float over content (like clocks, tooltips, dropdowns):
+
+- Background: var(--bg-glass)
+- Backdrop filter: backdrop-filter: blur(20px)
+- Border: 1px solid var(--border-light)
+- Appropriate shadow based on elevation
+
+### Form Elements
+
+**Label (.form-label):**
+
+- Text Color: var(--text-secondary)
+- Font Weight: 500
+
+**Input (.form-input):**
+
+- Background: var(--bg-secondary)
+- Border: 1px solid var(--border-light)
+- Text Color: var(--text-primary)
+
+*Interaction:*
+
+- Hover: Change background-color to var(--bg-tertiary) and border-color to var(--interactive-hover).
+- Focus: Change background-color to var(--bg-primary), border-color to var(--interactive-hover), and add a box-shadow using var(--interactive-hover-light).
+
+### Animation & Transitions
+
+Use transition: all 0.2s ease or transition: all 0.3s ease for all interactive feedback to maintain a consistent animation speed across the site.
