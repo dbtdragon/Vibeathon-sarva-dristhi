@@ -38,7 +38,7 @@ export default function Landing() {
               <Button
                 onClick={() => setLocation("/shop")}
                 size="lg"
-                className="text-base px-8 py-6 rounded-full bg-emerald-600/80 hover:bg-emerald-700/90 text-white font-medium shadow-2xl hover:shadow-emerald-500/50 transition-all duration-200 hover:scale-105 backdrop-blur-lg border border-white/20"
+                className="text-base px-8 py-6 rounded-full bg-blue-500/60 hover:bg-blue-600/70 text-white font-medium shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105 backdrop-blur-xl border border-white/30"
                 data-testid="button-demo"
               >
                 Launch Demo
