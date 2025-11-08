@@ -2,7 +2,11 @@
 
 ## Overview
 
-Vibeazon is a modern e-commerce platform for buying and selling laptops, inspired by leading online retailers. It features a product-first design, supporting comprehensive buyer and seller workflows, including multi-step seller onboarding. The platform prioritizes accessibility and aims to offer a seamless shopping experience.
+Vibeazon is an AI-powered universal screen reader designed to make any website accessible to everyone, particularly those with visual impairments and color blindness. The project includes a full-featured e-commerce demo (laptop marketplace) to showcase the AI accessibility features in action. Built for Accessibility Hackathon 2025.
+
+**Core Vision**: A universal AI screen reader that works on any website, featuring intelligent audio guidance, AI-powered explanations, and comprehensive keyboard support.
+
+**Demo Application**: E-commerce platform for buying and selling laptops, demonstrating how the AI screen reader enhances the shopping experience for all users.
 
 ## User Preferences
 
@@ -65,3 +69,54 @@ Preferred communication style: Simple, everyday language.
 **Currency Handling**:
 - Custom USD to INR conversion (1 USD = 83 INR)
 - Intl.NumberFormat
+
+## Recent Changes (November 8, 2025)
+
+### Hackathon Landing Page
+- **Professional Landing Page**
+  - Created dedicated landing page at "/" route for hackathon presentation
+  - Hero image: Visually impaired person with AI service companion (like a service dog, but AI)
+  - Tagline: "Technology for Everyone" - emphasizes universal accessibility
+  - "Launch Demo" button navigates to e-commerce demo at "/shop"
+  - Showcases all key AI screen reader features:
+    - Screen Reader with hover-to-read functionality
+    - AI-powered text and image explanations (Google Gemini)
+    - Keyboard key announcements
+    - High contrast WCAG 2.1 Level AA compliant design
+    - Works Everywhere - universal screen reader for any website
+  - Feature cards with icons highlighting each accessibility capability
+  - Clean gradient background with centered hero section
+  - Caption: "AI: Not against us, but here to help and care for us"
+  - Optimized for presenting the broader vision to hackathon judges
+  
+- **Route Structure**
+  - "/" - Landing page (hackathon presentation)
+  - "/shop" - Main Vibeazon shopping interface (e-commerce demo)
+  - "/checkout" - Shopping cart checkout
+  - "/profile" - User profile management
+  - "/seller-application" - Multi-step seller onboarding
+
+### Accessibility Features - Screen Reader & AI Explanations
+- **Screen Reader Feature**
+  - Hover-to-read text-to-speech using Web Speech API
+  - Toggle button in header to enable/disable screen reader
+  - LocalStorage persistence for user preference
+  - Reads buttons, links, headings, images, form inputs
+  - Automatic speech synthesis for interactive elements
+  - **Keyboard key announcements** - Speaks out every key pressed
+    - Single character keys announced as uppercase (A, B, 1, 2, etc.)
+    - Special keys with friendly names (Enter, Backspace, Space, Arrow keys, etc.)
+    - Works when screen reader is enabled
+  
+- **Long-Press Detection & AI Explanations**
+  - 1-second click-and-hold triggers AI explanation
+  - Visual feedback with brief highlight effect on pressed element
+  - **AI Text Explanations** (Google Gemini)
+    - Long-press any text element for AI-powered context
+    - Explains meaning, purpose, and additional information
+    - Text-to-speech reads the AI explanation aloud
+  - **AI Image Explanations** (Google Gemini Vision)
+    - Long-press any image for AI-powered visual description
+    - Compressed images (600px max width, 50% JPEG quality) prevent request size errors
+    - Text-to-speech reads the image description aloud
+    - Beep sound provides feedback when long-press is detected

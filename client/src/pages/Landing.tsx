@@ -18,10 +18,10 @@ export default function Landing() {
               Vibeazon
             </h1>
             <p className="text-3xl font-semibold text-blue-600" data-testid="text-hero-subtitle">
-              Shopping for Everyone
+              Technology for Everyone
             </p>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed" data-testid="text-hero-description">
-              Experience the future of accessible e-commerce. Built for everyone, including those with visual impairments and color blindness.
+              An AI-powered screen reader that makes any website accessible. Experience the web through intelligent audio guidance, AI explanations, and keyboard announcements.
             </p>
           </div>
 
@@ -110,9 +110,9 @@ export default function Landing() {
                 <div className="bg-pink-100 rounded-full p-6">
                   <ShoppingCart className="w-12 h-12 text-pink-600" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">Full E-Commerce</h3>
+                <h3 className="text-2xl font-bold text-gray-900">Works Everywhere</h3>
                 <p className="text-gray-600 text-center leading-relaxed">
-                  Browse laptops, add to cart, and complete secure checkout.
+                  Universal screen reader for any website. Demo includes a full e-commerce experience.
                 </p>
               </div>
             </Card>
@@ -134,6 +134,9 @@ export default function Landing() {
           <div className="pt-16 space-y-4">
             <p className="text-lg text-gray-500 italic">
               Built for Accessibility Hackathon 2025
+            </p>
+            <p className="text-base text-gray-400">
+              An AI screen reader for the entire web. Demo showcases an accessible e-commerce experience.
             </p>
             <p className="text-base text-gray-400">
               Powered by Google Gemini AI, Web Speech API, and modern web technologies
