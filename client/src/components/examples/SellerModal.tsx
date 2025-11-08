@@ -8,7 +8,7 @@ export default function SellerModalExample() {
   return (
     <div>
       <Button onClick={() => setIsOpen(true)}>
-        Open Seller Modal
+        Open Seller Application
       </Button>
       <SellerModal
         isOpen={isOpen}

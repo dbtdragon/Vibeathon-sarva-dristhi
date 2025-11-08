@@ -6,6 +6,7 @@ import ProductGrid from "@/components/ProductGrid";
 import AuthModal from "@/components/AuthModal";
 import SellerModal from "@/components/SellerModal";
 import { useToast } from "@/hooks/use-toast";
+import { formatINR } from "@shared/currency";
 import gamingImage from '@assets/generated_images/Gaming_laptop_product_shot_e2299e0f.png';
 import ultrabookImage from '@assets/generated_images/Ultrabook_product_shot_72e6aed2.png';
 import businessImage from '@assets/generated_images/Business_laptop_product_shot_3893d3d3.png';
@@ -158,10 +159,10 @@ export default function Home() {
   };
 
   const handleSellerSubmit = (data: any) => {
-    console.log('Seller data:', data);
+    console.log('Seller application data:', data);
     toast({
-      title: 'Application Received',
-      description: 'We\'ll review your seller application within 24 hours!',
+      title: 'Application Submitted Successfully!',
+      description: 'We will review your seller application within 24-48 hours and contact you via email.',
     });
     setSellerModalOpen(false);
   };
@@ -169,10 +170,12 @@ export default function Home() {
   const handleAddToCart = (id: string) => {
     setCartItems([...cartItems, id]);
     const product = mockProducts.find(p => p.id === id);
-    toast({
-      title: 'Added to Cart',
-      description: `${product?.brand} ${product?.name} added successfully`,
-    });
+    if (product) {
+      toast({
+        title: 'Added to Cart',
+        description: `${product.brand} ${product.name} - ${formatINR(product.price)}`,
+      });
+    }
   };
 
   const handleViewDetails = (id: string) => {
@@ -241,6 +244,7 @@ export default function Home() {
           <p className="text-muted-foreground" data-testid="text-footer">
             © 2024 TechLaptop. Premium laptops at unbeatable prices.
           </p>
+          <p className="text-sm text-muted-foreground">All prices shown in Indian Rupees (₹)</p>
         </div>
       </footer>
 

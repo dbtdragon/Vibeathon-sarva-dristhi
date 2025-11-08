@@ -2,6 +2,7 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ShoppingCart, Eye, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { formatINR, convertToINR } from "@shared/currency";
 
 export interface ProductCardProps {
   id: string;
@@ -32,6 +33,9 @@ export default function ProductCard({
   rating = 4.5,
   isNew = false,
 }: ProductCardProps) {
+  const priceInINR = formatINR(price);
+  const originalPrice = formatINR(parseFloat(price) * 1.2);
+
   return (
     <Card 
       className="group overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-3 border-2"
@@ -85,10 +89,10 @@ export default function ProductCard({
         
         <div className="flex items-baseline gap-2 pt-2">
           <span className="text-3xl font-bold text-primary" data-testid={`text-price-${id}`}>
-            ${price}
+            {priceInINR}
           </span>
           <span className="text-sm text-muted-foreground line-through">
-            ${(parseFloat(price) * 1.2).toFixed(2)}
+            {originalPrice}
           </span>
         </div>
       </CardContent>
