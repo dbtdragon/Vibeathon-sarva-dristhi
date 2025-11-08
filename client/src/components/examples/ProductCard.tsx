@@ -13,6 +13,8 @@ export default function ProductCardExample() {
         storage="512GB NVMe SSD"
         price="1299.99"
         image={gamingImage}
+        rating={4.8}
+        isNew={true}
         onAddToCart={(id) => console.log('Add to cart:', id)}
         onViewDetails={(id) => console.log('View details:', id)}
       />

@@ -1,8 +1,7 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Search, ShoppingCart, Laptop } from "lucide-react";
+import { ShoppingCart, Laptop, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import SearchBar from "./SearchBar";
 
 interface HeaderProps {
   onLoginClick: () => void;
@@ -10,6 +9,7 @@ interface HeaderProps {
   onSellerClick: () => void;
   onSearch: (query: string) => void;
   cartItemCount?: number;
+  searchSuggestions?: string[];
 }
 
 export default function Header({ 
@@ -17,85 +17,62 @@ export default function Header({
   onRegisterClick, 
   onSellerClick,
   onSearch,
-  cartItemCount = 0 
+  cartItemCount = 0,
+  searchSuggestions = []
 }: HeaderProps) {
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const handleSearch = () => {
-    onSearch(searchQuery);
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
-  };
-
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-primary shadow-lg">
-      <div className="max-w-[1400px] mx-auto px-4 py-4">
-        <div className="flex items-center gap-6 flex-wrap">
-          <div className="flex items-center gap-2">
-            <Laptop className="w-8 h-8 text-primary-foreground" />
-            <span className="text-2xl font-bold text-primary-foreground" data-testid="text-logo">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-lg border-b shadow-sm">
+      <div className="max-w-[1400px] mx-auto px-6 py-4">
+        <div className="flex items-center gap-8 flex-wrap">
+          <div className="flex items-center gap-3">
+            <div className="bg-primary p-2 rounded-xl">
+              <Laptop className="w-6 h-6 text-primary-foreground" />
+            </div>
+            <span className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent" data-testid="text-logo">
               TechLaptop
             </span>
           </div>
 
-          <div className="flex-1 min-w-[250px] relative">
-            <Input
-              type="search"
-              placeholder="Search for laptops..."
-              className="w-full pr-24 bg-white text-foreground"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              onKeyPress={handleKeyPress}
-              data-testid="input-search"
-            />
-            <Button
-              size="sm"
-              className="absolute right-1 top-1/2 -translate-y-1/2 rounded-full"
-              onClick={handleSearch}
-              data-testid="button-search"
-            >
-              <Search className="w-4 h-4 mr-1" />
-              Search
-            </Button>
-          </div>
+          <SearchBar 
+            onSearch={onSearch}
+            suggestions={searchSuggestions}
+          />
 
           <div className="flex items-center gap-3">
             <Button
-              variant="secondary"
+              variant="ghost"
+              size="icon"
               onClick={onLoginClick}
               data-testid="button-login"
+              className="rounded-full"
             >
-              Login
+              <User className="w-5 h-5" />
+            </Button>
+            <Button
+              onClick={onRegisterClick}
+              data-testid="button-register"
+              className="rounded-full px-6"
+            >
+              Sign Up
             </Button>
             <Button
               variant="outline"
-              className="bg-transparent text-primary-foreground border-primary-foreground hover:bg-primary-foreground hover:text-primary"
-              onClick={onRegisterClick}
-              data-testid="button-register"
-            >
-              Register
-            </Button>
-            <Button
-              className="bg-orange-600 text-white hover:bg-orange-700 border-orange-600"
               onClick={onSellerClick}
               data-testid="button-become-seller"
+              className="rounded-full px-6 border-2"
             >
-              Become a Seller
+              Sell
             </Button>
             <Button
               size="icon"
-              variant="ghost"
-              className="relative text-primary-foreground hover:bg-primary-foreground/20"
+              variant="outline"
+              className="relative rounded-full border-2"
               data-testid="button-cart"
             >
               <ShoppingCart className="w-5 h-5" />
               {cartItemCount > 0 && (
                 <Badge 
-                  className="absolute -top-1 -right-1 h-5 w-5 flex items-center justify-center p-0 bg-orange-600 text-white text-xs"
+                  className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center p-0 bg-primary text-primary-foreground text-xs rounded-full"
                   data-testid="badge-cart-count"
                 >
                   {cartItemCount}

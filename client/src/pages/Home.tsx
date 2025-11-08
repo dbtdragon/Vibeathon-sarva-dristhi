@@ -22,6 +22,8 @@ const mockProducts = [
     storage: "512GB NVMe SSD",
     price: "1299.99",
     image: gamingImage,
+    rating: 4.8,
+    isNew: true,
   },
   {
     id: "2",
@@ -33,6 +35,8 @@ const mockProducts = [
     storage: "512GB SSD",
     price: "1099.99",
     image: ultrabookImage,
+    rating: 4.6,
+    isNew: false,
   },
   {
     id: "3",
@@ -44,6 +48,8 @@ const mockProducts = [
     storage: "1TB SSD",
     price: "1499.99",
     image: businessImage,
+    rating: 4.7,
+    isNew: true,
   },
   {
     id: "4",
@@ -55,6 +61,8 @@ const mockProducts = [
     storage: "512GB SSD",
     price: "1199.99",
     image: gamingImage,
+    rating: 4.5,
+    isNew: false,
   },
   {
     id: "5",
@@ -66,6 +74,8 @@ const mockProducts = [
     storage: "256GB SSD",
     price: "549.99",
     image: ultrabookImage,
+    rating: 4.2,
+    isNew: false,
   },
   {
     id: "6",
@@ -77,6 +87,8 @@ const mockProducts = [
     storage: "256GB SSD",
     price: "1199.99",
     image: ultrabookImage,
+    rating: 4.9,
+    isNew: true,
   },
   {
     id: "7",
@@ -88,6 +100,8 @@ const mockProducts = [
     storage: "512GB SSD",
     price: "1299.99",
     image: businessImage,
+    rating: 4.4,
+    isNew: false,
   },
   {
     id: "8",
@@ -99,7 +113,25 @@ const mockProducts = [
     storage: "512GB SSD",
     price: "449.99",
     image: businessImage,
+    rating: 4.0,
+    isNew: false,
   },
+];
+
+// TODO: Remove mock search suggestions
+const searchSuggestions = [
+  'Gaming Laptops',
+  'ASUS ROG',
+  'Dell XPS',
+  'MacBook Pro',
+  'ThinkPad',
+  'RTX 4060',
+  'Intel i7',
+  'AMD Ryzen 7',
+  'Business Laptops',
+  'Ultrabook',
+  '16GB RAM',
+  '512GB SSD',
 ];
 
 export default function Home() {
@@ -119,8 +151,8 @@ export default function Home() {
   const handleAuth = (data: any) => {
     console.log('Auth data:', data);
     toast({
-      title: authMode === 'login' ? 'Login Successful' : 'Registration Successful',
-      description: `Welcome ${data.name || data.email}!`,
+      title: authMode === 'login' ? 'Welcome Back!' : 'Account Created!',
+      description: `${data.name || data.email} - You're all set.`,
     });
     setAuthModalOpen(false);
   };
@@ -128,25 +160,27 @@ export default function Home() {
   const handleSellerSubmit = (data: any) => {
     console.log('Seller data:', data);
     toast({
-      title: 'Application Submitted',
-      description: 'We will review your seller application and contact you soon!',
+      title: 'Application Received',
+      description: 'We\'ll review your seller application within 24 hours!',
     });
     setSellerModalOpen(false);
   };
 
   const handleAddToCart = (id: string) => {
     setCartItems([...cartItems, id]);
+    const product = mockProducts.find(p => p.id === id);
     toast({
       title: 'Added to Cart',
-      description: 'Product has been added to your cart',
+      description: `${product?.brand} ${product?.name} added successfully`,
     });
   };
 
   const handleViewDetails = (id: string) => {
     console.log('View details for product:', id);
+    const product = mockProducts.find(p => p.id === id);
     toast({
-      title: 'Product Details',
-      description: 'Product details view coming soon!',
+      title: product?.name,
+      description: 'Full product details coming soon!',
     });
   };
 
@@ -154,7 +188,8 @@ export default function Home() {
     const matchesFilter = activeFilter === 'all' || product.category === activeFilter;
     const matchesSearch = searchQuery === '' || 
       product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      product.brand.toLowerCase().includes(searchQuery.toLowerCase());
+      product.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      product.processor.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesFilter && matchesSearch;
   });
 
@@ -166,16 +201,24 @@ export default function Home() {
         onSellerClick={() => setSellerModalOpen(true)}
         onSearch={setSearchQuery}
         cartItemCount={cartItems.length}
+        searchSuggestions={searchSuggestions}
       />
 
-      <main className="pt-24 px-4 pb-12">
-        <div className="max-w-[1400px] mx-auto space-y-12">
+      <main className="pt-28 px-6 pb-16">
+        <div className="max-w-[1400px] mx-auto space-y-16">
           <Hero />
           
-          <FilterBar
-            activeFilter={activeFilter}
-            onFilterChange={setActiveFilter}
-          />
+          <div className="space-y-8">
+            <div className="text-center space-y-3">
+              <h2 className="text-4xl font-bold">Browse Our Collection</h2>
+              <p className="text-muted-foreground text-lg">Find the perfect laptop for your needs</p>
+            </div>
+            
+            <FilterBar
+              activeFilter={activeFilter}
+              onFilterChange={setActiveFilter}
+            />
+          </div>
 
           <ProductGrid
             products={filteredProducts}
@@ -185,10 +228,18 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className="bg-primary text-primary-foreground py-8 mt-12">
-        <div className="max-w-[1400px] mx-auto text-center">
-          <p className="text-lg" data-testid="text-footer">
-            © 2024 TechLaptop. All rights reserved.
+      <footer className="bg-muted/30 border-t py-12 mt-20">
+        <div className="max-w-[1400px] mx-auto text-center space-y-4 px-6">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="bg-primary p-2 rounded-xl">
+              <svg className="w-6 h-6 text-primary-foreground" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+              </svg>
+            </div>
+            <span className="text-xl font-bold">TechLaptop</span>
+          </div>
+          <p className="text-muted-foreground" data-testid="text-footer">
+            © 2024 TechLaptop. Premium laptops at unbeatable prices.
           </p>
         </div>
       </footer>
