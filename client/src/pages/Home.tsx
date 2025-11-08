@@ -651,7 +651,7 @@ export default function Home() {
         <div className="max-w-[1400px] mx-auto space-y-16">
           <Hero />
           
-          <section className="space-y-8" aria-labelledby="products-heading">
+          <section id="products-section" className="space-y-8" aria-labelledby="products-heading">
             <div className="text-center space-y-3">
               <h2 id="products-heading" className="text-4xl font-bold">Browse Our Collection</h2>
               <p className="text-muted-foreground text-lg">Find the perfect laptop for your needs</p>
