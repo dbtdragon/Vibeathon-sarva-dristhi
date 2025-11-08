@@ -8,7 +8,7 @@ interface LongPressDetectorProps {
   onLongPress?: (element: HTMLElement) => void;
 }
 
-const LONG_PRESS_DURATION = 2000; // 2 seconds
+const LONG_PRESS_DURATION = 1000; // 1 second
 
 function getElementContext(element: HTMLElement): string {
   // Try to get contextual information about the element
