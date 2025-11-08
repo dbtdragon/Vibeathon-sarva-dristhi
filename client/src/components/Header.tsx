@@ -44,7 +44,7 @@ export default function Header({
               <Laptop className="w-5 h-5 text-primary-foreground" />
             </div>
             <h1 className="text-xl font-bold" data-testid="text-logo">
-              TechLaptop
+              Vibeazon
             </h1>
           </div>
 
@@ -82,7 +82,7 @@ export default function Header({
                   onClick={() => window.open('/seller-application', '_blank')}
                   data-testid="button-become-seller"
                   className="rounded-xl px-5"
-                  aria-label="Become a seller on TechLaptop"
+                  aria-label="Become a seller on Vibeazon"
                 >
                   Sell
                 </Button>
@@ -112,7 +112,7 @@ export default function Header({
                   onClick={() => window.open('/seller-application', '_blank')}
                   data-testid="button-become-seller"
                   className="rounded-xl px-5"
-                  aria-label="Become a seller on TechLaptop"
+                  aria-label="Become a seller on Vibeazon"
                 >
                   Sell
                 </Button>
