@@ -254,9 +254,6 @@ export default function Landing() {
             <p className="text-base text-slate-500">
               An AI screen reader for the entire web. Demo showcases an accessible e-commerce experience.
             </p>
-            <p className="text-base text-slate-500">
-              Powered by Google Gemini AI, Web Speech API, and modern web technologies
-            </p>
             <p className="text-base text-slate-600 font-medium">
               Built by team NeverEndingVibes
             </p>
