@@ -1,31 +1,13 @@
-// server/routes.ts - referenced from javascript_log_in_with_replit blueprint
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { createSimpleAuthRouter } from "./simpleAuth";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware - must be setup first
-  await setupAuth(app);
-
-  // Auth routes
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
-    try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
-      res.json(user);
-    } catch (error) {
-      console.error("Error fetching user:", error);
-      res.status(500).json({ message: "Failed to fetch user" });
-    }
-  });
+  // Simple auth routes
+  app.use('/api/auth', createSimpleAuthRouter(storage));
 
   // Future routes will go here
-  // Example protected route:
-  // app.get("/api/protected", isAuthenticated, async (req, res) => {
-  //   const userId = req.user?.claims?.sub;
-  //   // Do something with the user id
-  // });
 
   const httpServer = createServer(app);
   return httpServer;

@@ -7,6 +7,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import type { User as UserType } from "@shared/schema";
 
 interface HeaderProps {
+  onLoginClick: () => void;
+  onRegisterClick: () => void;
   onProfileClick: () => void;
   onSellerClick: () => void;
   onCartClick: () => void;
@@ -16,6 +18,8 @@ interface HeaderProps {
 }
 
 export default function Header({ 
+  onLoginClick,
+  onRegisterClick,
   onProfileClick,
   onSellerClick,
   onCartClick,
@@ -86,7 +90,7 @@ export default function Header({
                 <Button
                   variant="ghost"
                   size="icon"
-                  onClick={() => window.location.href = "/api/login"}
+                  onClick={onLoginClick}
                   data-testid="button-login"
                   className="rounded-md"
                   aria-label="Login to your account"
@@ -94,7 +98,7 @@ export default function Header({
                   <User className="w-5 h-5" aria-hidden="true" />
                 </Button>
                 <Button
-                  onClick={() => window.location.href = "/api/login"}
+                  onClick={onRegisterClick}
                   data-testid="button-register"
                   className="rounded-md px-5"
                   aria-label="Sign up for new account"
