@@ -3,6 +3,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { insertSellerApplicationSchema } from "@shared/schema";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware - must be setup first
@@ -20,12 +21,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Future routes will go here
-  // Example protected route:
-  // app.get("/api/protected", isAuthenticated, async (req, res) => {
-  //   const userId = req.user?.claims?.sub;
-  //   // Do something with the user id
-  // });
+  // Seller application routes
+  app.post('/api/seller-applications', isAuthenticated, async (req, res) => {
+    try {
+      const validatedData = insertSellerApplicationSchema.parse(req.body);
+      const application = await storage.createSellerApplication(validatedData);
+      res.status(201).json(application);
+    } catch (error: any) {
+      console.error("Error creating seller application:", error);
+      if (error.name === 'ZodError') {
+        res.status(400).json({ message: "Invalid application data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to submit application" });
+      }
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;

@@ -78,7 +78,7 @@ export default function Header({
                   className="rounded-md px-5"
                   aria-label="Become a seller on TechLaptop"
                 >
-                  Sell
+                  Become a Seller
                 </Button>
               </>
             ) : (
@@ -108,7 +108,7 @@ export default function Header({
                   className="rounded-md px-5"
                   aria-label="Become a seller on TechLaptop"
                 >
-                  Sell
+                  Become a Seller
                 </Button>
               </>
             )}

@@ -7,6 +7,7 @@ import { CartProvider } from "@/contexts/CartContext";
 import Home from "@/pages/Home";
 import Checkout from "@/pages/Checkout";
 import Profile from "@/pages/Profile";
+import Sell from "@/pages/Sell";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -15,6 +16,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/checkout" component={Checkout} />
       <Route path="/profile" component={Profile} />
+      <Route path="/sell" component={Sell} />
       <Route component={NotFound} />
     </Switch>
   );

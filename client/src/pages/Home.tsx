@@ -4,7 +4,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import FilterBar from "@/components/FilterBar";
 import ProductGrid from "@/components/ProductGrid";
-import SellerModal from "@/components/SellerModal";
 import CartSheet from "@/components/CartSheet";
 import ScreenReaderAnnouncement from "@/components/ScreenReaderAnnouncement";
 import { useCart } from "@/contexts/CartContext";
@@ -565,20 +564,10 @@ export default function Home() {
   const [, setLocation] = useLocation();
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [sellerModalOpen, setSellerModalOpen] = useState(false);
   const [cartSheetOpen, setCartSheetOpen] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const { items: cartItems, addItem, updateQuantity, removeItem, totalItems } = useCart();
   const { toast } = useToast();
-
-  const handleSellerSubmit = (data: any) => {
-    console.log('Seller application data:', data);
-    toast({
-      title: 'Application Submitted Successfully!',
-      description: 'We will review your seller application within 24-48 hours and contact you via email.',
-    });
-    setSellerModalOpen(false);
-  };
 
   const handleAddToCart = (id: string) => {
     const product = mockProducts.find(p => p.id === id);
@@ -650,7 +639,7 @@ export default function Home() {
       
       <Header
         onProfileClick={() => setLocation('/profile')}
-        onSellerClick={() => setSellerModalOpen(true)}
+        onSellerClick={() => setLocation('/sell')}
         onCartClick={() => setCartSheetOpen(true)}
         onSearch={setSearchQuery}
         cartItemCount={totalItems}
@@ -722,12 +711,6 @@ export default function Home() {
           <p className="text-sm text-muted-foreground">All prices shown in Indian Rupees (₹)</p>
         </div>
       </footer>
-
-      <SellerModal
-        isOpen={sellerModalOpen}
-        onClose={() => setSellerModalOpen(false)}
-        onSubmit={handleSellerSubmit}
-      />
     </div>
   );
 }
