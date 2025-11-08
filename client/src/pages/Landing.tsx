@@ -74,14 +74,14 @@ export default function Landing() {
               </div>
             </Card>
 
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-ai-text">
+            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-ai-image">
               <div className="flex flex-col items-center space-y-4">
-                <div className="bg-green-100 rounded-full p-6">
-                  <Sparkles className="w-12 h-12 text-green-600" />
+                <div className="bg-indigo-100 rounded-full p-6">
+                  <Image className="w-12 h-12 text-indigo-600" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">AI Text Explanations</h3>
+                <h3 className="text-2xl font-bold text-gray-900">AI Image Descriptions</h3>
                 <p className="text-gray-600 text-center leading-relaxed">
-                  Long-press any text for AI-powered context and detailed explanations.
+                  Long-press images for AI-powered visual descriptions using Gemini Vision.
                 </p>
               </div>
             </Card>
@@ -101,14 +101,14 @@ export default function Landing() {
 
           {/* Additional Features */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8">
-            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-ai-image">
+            <Card className="p-8 rounded-2xl border-2 hover:shadow-lg transition-all duration-300 bg-white" data-testid="card-feature-ai-text">
               <div className="flex flex-col items-center space-y-4">
-                <div className="bg-indigo-100 rounded-full p-6">
-                  <Image className="w-12 h-12 text-indigo-600" />
+                <div className="bg-green-100 rounded-full p-6">
+                  <Sparkles className="w-12 h-12 text-green-600" />
                 </div>
-                <h3 className="text-2xl font-bold text-gray-900">AI Image Descriptions</h3>
+                <h3 className="text-2xl font-bold text-gray-900">AI Text Explanations</h3>
                 <p className="text-gray-600 text-center leading-relaxed">
-                  Long-press images for AI-powered visual descriptions using Gemini Vision.
+                  Long-press any text for AI-powered context and detailed explanations.
                 </p>
               </div>
             </Card>
