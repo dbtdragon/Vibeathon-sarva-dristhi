@@ -238,8 +238,12 @@ Preferred communication style: Simple, everyday language.
   - Hover-to-read text-to-speech using Web Speech API
   - Toggle button in header to enable/disable screen reader
   - LocalStorage persistence for user preference
-  - Reads buttons, links, headings, images (alt text), form inputs
+  - Reads buttons, links, headings, images, form inputs
   - Automatic speech synthesis for interactive elements
+  - **Keyboard key announcements** - Speaks out every key pressed
+    - Single character keys announced as uppercase (A, B, 1, 2, etc.)
+    - Special keys with friendly names (Enter, Backspace, Space, Arrow keys, etc.)
+    - Works when screen reader is enabled
   
 - **Long-Press Detection & Beep Sound**
   - 2-second click-and-hold triggers beep sound via Web Audio API

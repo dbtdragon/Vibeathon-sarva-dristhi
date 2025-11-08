@@ -72,6 +72,58 @@ export function ScreenReader({ children }: ScreenReaderProps) {
     });
   }, [isSupported]);
 
+  // Keyboard key announcements
+  useEffect(() => {
+    if (!isEnabled || !isSupported) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Get a friendly name for the key
+      let keyName = '';
+      
+      if (e.key.length === 1) {
+        // Single character keys (letters, numbers, symbols)
+        keyName = e.key.toUpperCase();
+      } else {
+        // Special keys - make them more friendly
+        const keyMap: Record<string, string> = {
+          'Enter': 'Enter',
+          'Backspace': 'Backspace',
+          'Delete': 'Delete',
+          'Tab': 'Tab',
+          'Escape': 'Escape',
+          'ArrowUp': 'Up Arrow',
+          'ArrowDown': 'Down Arrow',
+          'ArrowLeft': 'Left Arrow',
+          'ArrowRight': 'Right Arrow',
+          'Shift': 'Shift',
+          'Control': 'Control',
+          'Alt': 'Alt',
+          'Meta': 'Command',
+          'CapsLock': 'Caps Lock',
+          'Home': 'Home',
+          'End': 'End',
+          'PageUp': 'Page Up',
+          'PageDown': 'Page Down',
+          ' ': 'Space',
+        };
+        
+        keyName = keyMap[e.key] || e.key;
+      }
+      
+      if (keyName) {
+        // Speak the key name
+        speak(keyName);
+      }
+    };
+
+    // Add keyboard listener
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isEnabled, isSupported, speak]);
+
   useEffect(() => {
     if (!isEnabled || !isSupported) return;
 
