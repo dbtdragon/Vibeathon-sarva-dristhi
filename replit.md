@@ -33,8 +33,13 @@ Preferred communication style: Simple, everyday language.
 **State Management**
 - React Context API for cart state (CartContext)
 - LocalStorage persistence for shopping cart data
-- Custom hooks for mobile detection and toast notifications
+- Custom hooks for authentication (useAuth), mobile detection, and toast notifications
 - Form state managed through React Hook Form with Zod validation
+
+**Authentication State**
+- useAuth hook provides: user object, isAuthenticated boolean, isLoading boolean
+- Automatic session validation on app load
+- Protected routes redirect to login when unauthenticated
 
 ### Backend Architecture
 
@@ -45,19 +50,30 @@ Preferred communication style: Simple, everyday language.
 - Development mode with hot module replacement via Vite
 
 **Storage Layer**
-- In-memory storage implementation (MemStorage class) as the initial data store
-- Interface-based storage pattern (IStorage) allowing easy swapping to database implementations
+- PostgreSQL database implementation (DatabaseStorage class) as primary data store
+- Interface-based storage pattern (IStorage) allowing easy swapping between storage implementations
 - Drizzle ORM configured for PostgreSQL with Neon Database serverless driver
 - Schema definitions using Drizzle's pgTable with automatic TypeScript types
 
 **Database Schema Design**
-- Users table: id (UUID), email (unique), password, name, isSeller flag
+- Users table: id (varchar primary key for OIDC sub), email, firstName, lastName, profileImageUrl, createdAt, updatedAt
+- Sessions table: sid (varchar primary key), sess (jsonb for session data), expire (timestamp for auto-cleanup)
 - Products table: id, brand, name, category, processor, ram, storage, price (stored in USD, displayed in INR), image
 - Seller Applications table: comprehensive 40+ field schema covering business identity, contact info, operations, compliance, and banking details across 5 application steps
 
-**Session Management**
-- Configured for PostgreSQL-based sessions using connect-pg-simple
-- Cookie-based authentication with credentials included in requests
+**Authentication System**
+- Replit Auth integration using OpenID Connect (OIDC) protocol
+- Passport.js with openid-client strategy for authentication
+- PostgreSQL-backed sessions using connect-pg-simple
+- HttpOnly secure cookies for session management
+- Automatic token refresh on expiration
+- Support for multiple login methods: Google, GitHub, email/password
+
+**Authentication Routes**
+- `/api/login` - Initiates OIDC login flow
+- `/api/callback` - Processes OIDC callback and creates session
+- `/api/logout` - Destroys session and redirects to home
+- `/api/auth/user` - Returns current authenticated user (protected route)
 
 ### External Dependencies
 
@@ -93,8 +109,13 @@ Preferred communication style: Simple, everyday language.
 
 ### API Structure
 
-**Planned Endpoints** (currently using mock data)
-- User authentication (login, register)
+**Authentication Endpoints** (implemented)
+- POST `/api/login` - Initiates OIDC authentication
+- GET `/api/callback` - Handles OIDC callback and session creation
+- POST `/api/logout` - Destroys user session
+- GET `/api/auth/user` - Returns authenticated user info
+
+**Planned Endpoints** (using mock data)
 - Product CRUD operations
 - Shopping cart management
 - Seller application submission
@@ -103,8 +124,9 @@ Preferred communication style: Simple, everyday language.
 **Current Implementation**
 - Routes registered through registerRoutes function
 - All routes prefixed with /api
-- Storage interface abstraction allows switching between in-memory and database implementations
+- Storage interface abstraction with PostgreSQL implementation
 - Request/response logging middleware for API debugging
+- Session-based authentication middleware (isAuthenticated)
 
 ### Key Architectural Decisions
 
@@ -135,3 +157,14 @@ Preferred communication style: Simple, everyday language.
 - Currency display in INR with proper formatting
 - Indian state selection in forms
 - GST, PAN, and other India-specific business compliance fields in seller applications
+
+## Recent Changes (November 8, 2025)
+
+### User Authentication & Profile System
+- Integrated Replit Auth for secure authentication with Google, GitHub, and email/password login
+- Migrated from in-memory storage to PostgreSQL database with complete schema migration
+- Created Profile page (`/profile`) displaying user information: name, email, account ID, join date, profile image
+- Updated Header component to conditionally show login/signup buttons or authenticated user profile
+- Implemented protected routes with automatic redirect to login for unauthenticated users
+- Added session management with PostgreSQL-backed session store
+- All authentication endpoints tested and verified with end-to-end playwright tests
