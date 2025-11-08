@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import FilterBar from "@/components/FilterBar";
 import ProductGrid from "@/components/ProductGrid";
 import AuthModal from "@/components/AuthModal";
 import SellerModal from "@/components/SellerModal";
+import CartSheet from "@/components/CartSheet";
+import type { CartItem } from "@/components/CartSheet";
 import ScreenReaderAnnouncement from "@/components/ScreenReaderAnnouncement";
 import { useToast } from "@/hooks/use-toast";
 import { formatINR } from "@shared/currency";
@@ -560,14 +563,23 @@ const searchSuggestions = [
 ];
 
 export default function Home() {
+  const [, setLocation] = useLocation();
   const [activeFilter, setActiveFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'register'>('login');
   const [sellerModalOpen, setSellerModalOpen] = useState(false);
-  const [cartItems, setCartItems] = useState<string[]>([]);
+  const [cartSheetOpen, setCartSheetOpen] = useState(false);
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    const saved = localStorage.getItem('techLaptopCart');
+    return saved ? JSON.parse(saved) : [];
+  });
   const [announcement, setAnnouncement] = useState("");
   const { toast } = useToast();
+
+  useEffect(() => {
+    localStorage.setItem('techLaptopCart', JSON.stringify(cartItems));
+  }, [cartItems]);
 
   const openAuthModal = (mode: 'login' | 'register') => {
     setAuthMode(mode);
@@ -593,14 +605,50 @@ export default function Home() {
   };
 
   const handleAddToCart = (id: string) => {
-    setCartItems([...cartItems, id]);
     const product = mockProducts.find(p => p.id === id);
     if (product) {
+      const existingItem = cartItems.find(item => item.id === id);
+      if (existingItem) {
+        setCartItems(cartItems.map(item => 
+          item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+        ));
+      } else {
+        setCartItems([...cartItems, {
+          id: product.id,
+          name: product.name,
+          brand: product.brand,
+          price: product.price,
+          image: product.image,
+          quantity: 1,
+        }]);
+      }
       toast({
         title: 'Added to Cart',
         description: `${product.brand} ${product.name} - ${formatINR(product.price)}`,
       });
     }
+  };
+
+  const handleUpdateQuantity = (id: string, quantity: number) => {
+    setCartItems(cartItems.map(item => 
+      item.id === id ? { ...item, quantity } : item
+    ));
+  };
+
+  const handleRemoveItem = (id: string) => {
+    const item = cartItems.find(i => i.id === id);
+    setCartItems(cartItems.filter(i => i.id !== id));
+    if (item) {
+      toast({
+        title: 'Removed from Cart',
+        description: `${item.brand} ${item.name}`,
+      });
+    }
+  };
+
+  const handleCheckout = () => {
+    setCartSheetOpen(false);
+    setLocation('/checkout');
   };
 
   const handleViewDetails = (id: string) => {
@@ -642,9 +690,19 @@ export default function Home() {
         onLoginClick={() => openAuthModal('login')}
         onRegisterClick={() => openAuthModal('register')}
         onSellerClick={() => setSellerModalOpen(true)}
+        onCartClick={() => setCartSheetOpen(true)}
         onSearch={setSearchQuery}
-        cartItemCount={cartItems.length}
+        cartItemCount={cartItems.reduce((sum, item) => sum + item.quantity, 0)}
         searchSuggestions={searchSuggestions}
+      />
+
+      <CartSheet
+        isOpen={cartSheetOpen}
+        onClose={() => setCartSheetOpen(false)}
+        items={cartItems}
+        onUpdateQuantity={handleUpdateQuantity}
+        onRemoveItem={handleRemoveItem}
+        onCheckout={handleCheckout}
       />
 
       <main id="main-content" className="pt-28 px-6 pb-16" role="main">

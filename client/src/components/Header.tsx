@@ -7,6 +7,7 @@ interface HeaderProps {
   onLoginClick: () => void;
   onRegisterClick: () => void;
   onSellerClick: () => void;
+  onCartClick: () => void;
   onSearch: (query: string) => void;
   cartItemCount?: number;
   searchSuggestions?: string[];
@@ -16,6 +17,7 @@ export default function Header({
   onLoginClick, 
   onRegisterClick, 
   onSellerClick,
+  onCartClick,
   onSearch,
   cartItemCount = 0,
   searchSuggestions = []
@@ -73,16 +75,18 @@ export default function Header({
             <Button
               size="icon"
               variant="outline"
-              className="relative rounded-full border-2"
+              onClick={onCartClick}
+              className="relative rounded-full border-2 hover:border-primary/50 transition-all duration-300"
               data-testid="button-cart"
               aria-label={cartItemCount > 0 ? `Shopping cart with ${cartItemCount} items` : 'Shopping cart, empty'}
             >
               <ShoppingCart className="w-5 h-5" aria-hidden="true" />
               {cartItemCount > 0 && (
                 <Badge 
-                  className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center p-0 bg-primary text-primary-foreground text-xs rounded-full"
+                  className="absolute -top-2 -right-2 h-6 w-6 flex items-center justify-center p-0 bg-gradient-to-r from-primary to-purple-600 text-primary-foreground text-xs rounded-full animate-pulse shadow-lg"
                   data-testid="badge-cart-count"
                   aria-hidden="true"
+                  style={{ animationDuration: '2s' }}
                 >
                   {cartItemCount}
                 </Badge>
