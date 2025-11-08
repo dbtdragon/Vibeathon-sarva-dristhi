@@ -258,13 +258,33 @@ Preferred communication style: Simple, everyday language.
   - Works independently of screen reader toggle (forced speech synthesis)
   - **Free tier API** with no quota issues
   
+- **AI-Powered Image Explanations**
+  - **Google Gemini Vision** (gemini-2.5-flash) integration for image analysis
+  - POST `/api/explain-image` endpoint accepts base64 JPEG images
+  - Long-press (2 seconds) on laptop product images triggers AI description
+  - Canvas-based image conversion to base64 format (80% quality)
+  - AI generates 1-2 sentence descriptions of laptop images
+  - Descriptions automatically spoken via Web Speech API
+  - CORS error handling for cross-origin images with graceful fallbacks
+  - Server-side image analysis using Gemini multimodal capabilities
+  - Beep sound plays before AI response to confirm long-press detected
+  - Works with product images served from same origin (Vite dev server)
+  
+- **Screen Reader Image Announcements**
+  - When screen reader is enabled, hovering over images announces "Image"
+  - Simplified announcement (no alt text) for cleaner user experience
+  - Consistent behavior across all product images and UI elements
+  
 - **Technical Implementation**
-  - `server/aiExplain.ts` - Google Gemini AI integration with context-aware prompts
+  - `server/aiExplain.ts` - Google Gemini AI text explanation service
+  - `server/aiImageExplain.ts` - Google Gemini Vision image analysis service
   - Uses `@google/genai` SDK with Gemini 2.5 Flash model
-  - Response handling: `result.text` property with fallback to candidates array
+  - Image API: `ai.models.generateContent()` with inlineData parts
+  - Text API: `ai.models.generateContent()` with text content
+  - Response handling: `result.text` property for both text and image
   - `client/src/components/ScreenReader.tsx` - React Context for speech synthesis
-  - `client/src/components/LongPressDetector.tsx` - Long-press detection and AI integration
+  - `client/src/components/LongPressDetector.tsx` - Long-press detection for text and images
   - `client/src/lib/beep.ts` - Web Audio API beep sound generation
   - Express middleware with JSON body parsing for API requests
-  - Graceful error handling for quota limits and network failures
+  - Graceful error handling for quota limits, network failures, and CORS issues
   - Real AI-generated explanations verified via testing
