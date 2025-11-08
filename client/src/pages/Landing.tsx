@@ -2,7 +2,7 @@ import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Accessibility, Volume2, Sparkles, ShoppingCart, Mic, Eye, Image } from "lucide-react";
-import heroImage from "@assets/generated_images/AI_accessibility_hero_image_1387735f.png";
+import heroImage from "@assets/hackathon2_1762634094830.jpg";
 
 export default function Landing() {
   const [, setLocation] = useLocation();
@@ -25,31 +25,25 @@ export default function Landing() {
             </p>
           </div>
 
-          {/* Hero Image */}
-          <div className="max-w-4xl mx-auto">
+          {/* Hero Image with Overlay Button */}
+          <div className="relative max-w-4xl mx-auto">
             <img 
               src={heroImage} 
-              alt="Modern AI accessibility technology illustration" 
+              alt="AI and human reaching out in partnership, representing collaboration between technology and humanity" 
               className="rounded-3xl shadow-2xl w-full"
               data-testid="img-hero"
             />
-          </div>
-          
-          {/* Image Caption */}
-          <p className="text-lg text-gray-500 italic -mt-6">
-            Empowering digital accessibility with AI
-          </p>
-
-          {/* Demo Button */}
-          <div className="pt-8">
-            <Button
-              onClick={() => setLocation("/shop")}
-              size="lg"
-              className="text-xl px-12 py-8 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-2xl hover:shadow-3xl transition-all duration-300 hover:scale-105"
-              data-testid="button-demo"
-            >
-              Launch Demo
-            </Button>
+            {/* Demo Button Overlay */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Button
+                onClick={() => setLocation("/shop")}
+                size="lg"
+                className="text-2xl px-16 py-10 rounded-2xl bg-blue-600/90 hover:bg-blue-700 text-white font-bold shadow-2xl hover:shadow-3xl transition-all duration-300 hover:scale-105 backdrop-blur-sm"
+                data-testid="button-demo"
+              >
+                Launch Demo
+              </Button>
+            </div>
           </div>
 
           {/* Features Section Header */}
