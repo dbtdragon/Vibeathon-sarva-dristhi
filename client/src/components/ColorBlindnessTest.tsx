@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { CheckCircle2, Circle } from 'lucide-react';
-import colorBlindTestImage from '@assets/colorblind-test-image1_1762642177751.jpg';
+import colorBlindTestImage1 from '@assets/colorblind-test-image1_1762642177751.jpg';
+import colorBlindTestImage5 from '@assets/colorblind-test-image5_1762642306527.jpg';
 
 interface Question {
   id: number;
@@ -62,12 +63,12 @@ const colorBlindnessQuestions: Question[] = [
   },
   {
     id: 5,
-    question: "Can you see the number in this orange-green pattern?",
-    description: "Common test for red-green color blindness",
+    question: "What number do you see in this circle?",
+    description: "Look carefully at the colored dots pattern below",
     options: [
-      { text: "Yes, I see a number clearly", colorBlindnessTypes: [] },
-      { text: "No visible number", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
-      { text: "Everything looks gray", colorBlindnessTypes: ["monochromacy"] },
+      { text: "7", colorBlindnessTypes: [] },
+      { text: "12", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
+      { text: "3", colorBlindnessTypes: ["protanopia", "deuteranopia"] },
     ],
     correctForNormal: 0,
   },
@@ -259,14 +260,24 @@ export default function ColorBlindnessTest({ onComplete, onSkip }: ColorBlindnes
             <p className="text-muted-foreground">{question.description}</p>
           </div>
 
-          {/* Show actual Ishihara test image for question 1 */}
+          {/* Show actual Ishihara test images for questions 1 and 5 */}
           {currentQuestion === 0 && (
             <div className="flex justify-center py-6">
               <img 
-                src={colorBlindTestImage} 
+                src={colorBlindTestImage1} 
                 alt="Ishihara color blindness test plate"
                 className="w-64 h-64 rounded-lg shadow-md"
-                data-testid="colorblind-test-image"
+                data-testid="colorblind-test-image-1"
+              />
+            </div>
+          )}
+          {currentQuestion === 4 && (
+            <div className="flex justify-center py-6">
+              <img 
+                src={colorBlindTestImage5} 
+                alt="Ishihara color blindness test plate"
+                className="w-64 h-64 rounded-lg shadow-md"
+                data-testid="colorblind-test-image-5"
               />
             </div>
           )}
