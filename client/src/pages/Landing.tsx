@@ -8,38 +8,35 @@ export default function Landing() {
   const [, setLocation] = useLocation();
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-white font-sans">
       {/* Hero Section */}
-      <div className="relative overflow-hidden">
-        {/* Background Gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 opacity-60"></div>
-        
-        <div className="relative max-w-7xl mx-auto px-6 py-24 sm:py-32">
+      <div className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50">
+        <div className="relative max-w-7xl mx-auto px-6 py-20 sm:py-28">
           {/* Header Content */}
-          <div className="max-w-3xl mb-16 space-y-8">
+          <div className="max-w-4xl mb-20 space-y-8">
             <div className="inline-block">
-              <span className="text-sm font-medium text-blue-600 tracking-wide uppercase" data-testid="text-hero-badge">
+              <span className="text-xs font-medium text-blue-600 tracking-widest uppercase" data-testid="text-hero-badge">
                 Accessibility Hackathon 2025
               </span>
             </div>
             
-            <h1 className="text-6xl sm:text-7xl font-bold text-gray-900 tracking-tight leading-tight" data-testid="text-hero-title">
+            <h1 className="text-7xl sm:text-8xl font-bold text-gray-900 tracking-tight leading-[0.95] font-display" data-testid="text-hero-title">
               Sarva Drishti
             </h1>
             
-            <p className="text-2xl sm:text-3xl text-gray-700 font-light leading-relaxed" data-testid="text-hero-subtitle">
-              AI-Powered Universal Screen Reader
+            <p className="text-3xl sm:text-4xl text-gray-800 font-light leading-tight" data-testid="text-hero-subtitle">
+              AI-Powered Universal<br />Screen Reader
             </p>
             
             <p className="text-lg text-gray-600 leading-relaxed max-w-2xl" data-testid="text-hero-description">
               Navigate the entire web with confidence. Intelligent voice guidance, AI-powered explanations, and seamless accessibility for every website you visit.
             </p>
 
-            <div className="flex items-center gap-4 pt-4">
+            <div className="flex items-center gap-4 pt-6">
               <Button
                 onClick={() => setLocation("/shop")}
                 size="lg"
-                className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-6 text-base font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200"
+                className="bg-gray-900 hover:bg-gray-800 text-white px-8 py-6 text-base font-medium rounded-lg shadow-sm hover:shadow-lg transition-all duration-200"
                 data-testid="button-demo-main"
               >
                 Launch Demo
@@ -49,7 +46,7 @@ export default function Landing() {
                 variant="outline"
                 size="lg"
                 onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
-                className="px-8 py-6 text-base font-medium rounded-lg"
+                className="px-8 py-6 text-base font-medium rounded-lg border-2 hover:bg-gray-50 transition-colors duration-200"
                 data-testid="button-learn-more"
               >
                 Learn More
@@ -60,8 +57,7 @@ export default function Landing() {
           {/* Hero Image */}
           <div className="relative mt-16">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              {/* Dark gradient overlay for better button visibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-transparent z-10"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/20 to-transparent z-10"></div>
               
               <img 
                 src={heroImage} 
@@ -70,12 +66,11 @@ export default function Landing() {
                 data-testid="img-hero"
               />
               
-              {/* Overlay Button */}
               <div className="absolute inset-0 flex items-center justify-center z-20">
                 <Button
                   onClick={() => setLocation("/shop")}
                   size="lg"
-                  className="bg-white/95 hover:bg-white text-gray-900 px-10 py-6 text-lg font-semibold rounded-xl shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105 backdrop-blur-sm"
+                  className="bg-white hover:bg-gray-50 text-gray-900 px-12 py-7 text-lg font-semibold rounded-xl shadow-2xl hover:shadow-3xl transition-all duration-300 backdrop-blur-sm"
                   data-testid="button-demo"
                 >
                   Launch Demo
@@ -88,93 +83,91 @@ export default function Landing() {
       </div>
 
       {/* Features Section */}
-      <div id="features" className="bg-gray-50 py-24">
+      <div id="features" className="bg-white py-24 sm:py-32">
         <div className="max-w-7xl mx-auto px-6">
-          {/* Section Header */}
-          <div className="max-w-3xl mb-16">
-            <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4" data-testid="text-features-header">
+          <div className="max-w-3xl mb-20">
+            <h2 className="text-5xl sm:text-6xl font-bold text-gray-900 mb-6 font-display" data-testid="text-features-header">
               Powerful Features
             </h2>
-            <p className="text-xl text-gray-600">
+            <p className="text-xl text-gray-600 leading-relaxed">
               Built with cutting-edge AI to make the web accessible for everyone
             </p>
           </div>
 
-          {/* Features Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Screen Reader */}
-            <Card className="p-8 bg-white border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-xl" data-testid="card-feature-screen-reader">
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <Volume2 className="w-6 h-6 text-blue-600" />
+            <Card className="p-10 bg-white border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 rounded-xl" data-testid="card-feature-screen-reader">
+              <div className="space-y-5">
+                <div className="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center">
+                  <Volume2 className="w-7 h-7 text-blue-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Smart Voice Guidance</h3>
-                <p className="text-gray-600 leading-relaxed">
+                <h3 className="text-2xl font-semibold text-gray-900 font-display">Smart Voice Guidance</h3>
+                <p className="text-gray-600 leading-relaxed text-base">
                   Hover over any element to hear it read aloud with natural speech synthesis.
                 </p>
               </div>
             </Card>
 
             {/* AI Image Descriptions */}
-            <Card className="p-8 bg-white border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-xl" data-testid="card-feature-ai-image">
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
-                  <Image className="w-6 h-6 text-indigo-600" />
+            <Card className="p-10 bg-white border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 rounded-xl" data-testid="card-feature-ai-image">
+              <div className="space-y-5">
+                <div className="w-14 h-14 bg-indigo-100 rounded-xl flex items-center justify-center">
+                  <Image className="w-7 h-7 text-indigo-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">AI Image Analysis</h3>
-                <p className="text-gray-600 leading-relaxed">
+                <h3 className="text-2xl font-semibold text-gray-900 font-display">AI Image Analysis</h3>
+                <p className="text-gray-600 leading-relaxed text-base">
                   Long-press images for detailed AI-powered visual descriptions using Gemini Vision.
                 </p>
               </div>
             </Card>
 
             {/* AI Text Explanations */}
-            <Card className="p-8 bg-white border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-xl" data-testid="card-feature-ai-text">
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-emerald-600" />
+            <Card className="p-10 bg-white border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 rounded-xl" data-testid="card-feature-ai-text">
+              <div className="space-y-5">
+                <div className="w-14 h-14 bg-emerald-100 rounded-xl flex items-center justify-center">
+                  <Sparkles className="w-7 h-7 text-emerald-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Contextual Explanations</h3>
-                <p className="text-gray-600 leading-relaxed">
+                <h3 className="text-2xl font-semibold text-gray-900 font-display">Contextual Explanations</h3>
+                <p className="text-gray-600 leading-relaxed text-base">
                   Long-press text for AI-generated context and detailed explanations.
                 </p>
               </div>
             </Card>
 
             {/* Keyboard Reader */}
-            <Card className="p-8 bg-white border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-xl" data-testid="card-feature-keyboard">
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                  <Mic className="w-6 h-6 text-orange-600" />
+            <Card className="p-10 bg-white border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 rounded-xl" data-testid="card-feature-keyboard">
+              <div className="space-y-5">
+                <div className="w-14 h-14 bg-orange-100 rounded-xl flex items-center justify-center">
+                  <Mic className="w-7 h-7 text-orange-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Keyboard Announcements</h3>
-                <p className="text-gray-600 leading-relaxed">
+                <h3 className="text-2xl font-semibold text-gray-900 font-display">Keyboard Announcements</h3>
+                <p className="text-gray-600 leading-relaxed text-base">
                   Every keystroke spoken aloud for enhanced learning and navigation.
                 </p>
               </div>
             </Card>
 
             {/* High Contrast */}
-            <Card className="p-8 bg-white border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-xl" data-testid="card-feature-contrast">
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <Eye className="w-6 h-6 text-purple-600" />
+            <Card className="p-10 bg-white border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 rounded-xl" data-testid="card-feature-contrast">
+              <div className="space-y-5">
+                <div className="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center">
+                  <Eye className="w-7 h-7 text-purple-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Inclusive Design</h3>
-                <p className="text-gray-600 leading-relaxed">
+                <h3 className="text-2xl font-semibold text-gray-900 font-display">Inclusive Design</h3>
+                <p className="text-gray-600 leading-relaxed text-base">
                   WCAG 2.1 Level AA compliant with color-blind friendly palettes.
                 </p>
               </div>
             </Card>
 
             {/* Works Everywhere */}
-            <Card className="p-8 bg-white border-0 shadow-sm hover:shadow-md transition-all duration-300 rounded-xl" data-testid="card-feature-shop">
-              <div className="space-y-4">
-                <div className="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center">
-                  <ShoppingCart className="w-6 h-6 text-pink-600" />
+            <Card className="p-10 bg-white border border-gray-200 hover:border-gray-300 hover:shadow-lg transition-all duration-300 rounded-xl" data-testid="card-feature-shop">
+              <div className="space-y-5">
+                <div className="w-14 h-14 bg-pink-100 rounded-xl flex items-center justify-center">
+                  <ShoppingCart className="w-7 h-7 text-pink-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900">Universal Compatibility</h3>
-                <p className="text-gray-600 leading-relaxed">
+                <h3 className="text-2xl font-semibold text-gray-900 font-display">Universal Compatibility</h3>
+                <p className="text-gray-600 leading-relaxed text-base">
                   Works on any website. Demo includes full e-commerce experience.
                 </p>
               </div>
@@ -184,18 +177,18 @@ export default function Landing() {
       </div>
 
       {/* Technology Section */}
-      <div className="bg-white py-24">
+      <div className="bg-gradient-to-br from-gray-50 to-slate-50 py-24 sm:py-32">
         <div className="max-w-7xl mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center space-y-8">
-            <div className="inline-block px-4 py-2 bg-blue-50 rounded-full">
-              <span className="text-sm font-medium text-blue-600">Powered by Modern AI</span>
+          <div className="max-w-4xl mx-auto text-center space-y-10">
+            <div className="inline-block px-5 py-2 bg-blue-100 rounded-full">
+              <span className="text-sm font-medium text-blue-700 tracking-wide">Powered by Modern AI</span>
             </div>
             
-            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+            <h2 className="text-5xl sm:text-6xl font-bold text-gray-900 leading-tight font-display">
               Built with Cutting-Edge Technology
             </h2>
             
-            <p className="text-lg text-gray-600 leading-relaxed">
+            <p className="text-xl text-gray-600 leading-relaxed max-w-3xl mx-auto">
               Combining Google Gemini AI, Web Speech API, and modern web technologies to create a truly universal screen reader that works everywhere.
             </p>
 
@@ -203,7 +196,7 @@ export default function Landing() {
               <Button
                 onClick={() => setLocation("/shop")}
                 size="lg"
-                className="bg-gray-900 hover:bg-gray-800 text-white px-10 py-6 text-base font-medium rounded-lg shadow-sm hover:shadow-md transition-all duration-200"
+                className="bg-gray-900 hover:bg-gray-800 text-white px-12 py-7 text-lg font-medium rounded-xl shadow-lg hover:shadow-xl transition-all duration-200"
                 data-testid="button-demo-bottom"
               >
                 Try the Demo
@@ -215,14 +208,14 @@ export default function Landing() {
       </div>
 
       {/* Footer */}
-      <div className="bg-gray-50 border-t border-gray-200 py-12">
+      <div className="bg-white border-t border-gray-200 py-16">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col items-center space-y-4 text-center">
-            <p className="text-sm text-gray-500">
+            <p className="text-sm font-medium text-gray-500 tracking-wide">
               Built for Accessibility Hackathon 2025
             </p>
             <p className="text-sm text-gray-400">
-              Sarva Drishti (सर्व दृष्टि) - Universal Vision for All
+              Sarva Drishti (सर्व दृष्टि) — Universal Vision for All
             </p>
           </div>
         </div>
