@@ -77,9 +77,9 @@ export default function Header({
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={onSellerClick}
+                  onClick={() => window.open('/seller-application', '_blank')}
                   data-testid="button-become-seller"
-                  className="rounded-md px-5"
+                  className="rounded-xl px-5"
                   aria-label="Become a seller on TechLaptop"
                 >
                   Sell
@@ -107,9 +107,9 @@ export default function Header({
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={onSellerClick}
+                  onClick={() => window.open('/seller-application', '_blank')}
                   data-testid="button-become-seller"
-                  className="rounded-md px-5"
+                  className="rounded-xl px-5"
                   aria-label="Become a seller on TechLaptop"
                 >
                   Sell
